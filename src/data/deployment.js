@@ -97,17 +97,21 @@ export function buildDeployment({ units, cities, provinces, garrisons = [], bank
   }
   // sedi di guarnigione da fonte esterna (data/units/source/ita_sedi_guarnigione.json): mai sovrascrivono una voce già derivata
   const motherOf = new Map(provinces.map((p) => [p.id, p.parentProvince ?? p.id])); // le "sponde" dei fiumi rimandano alla provincia madre
+  const mothers = new Set(motherOf.values()); // 29/11/2026: anche l'ID di una provincia madre (senza sponda) è valido
   const byId = new Map(units.map((u) => [u.id, u]));
   for (const g of garrisons) {
     const u = byId.get(g.unit);
-    if (!u || entries.has(u.id) || !motherOf.has(g.province)) continue;
-    place(u, { province: motherOf.get(g.province), bank: g.province, how: `sede di guarnigione "${g.seat}" (${g.reliability}): ${g.source}` });
+    if (!u || entries.has(u.id)) continue;
+    const province = motherOf.get(g.province) ?? (mothers.has(g.province) ? g.province : null);
+    if (!province) continue;
+    place(u, { province, bank: motherOf.has(g.province) ? g.province : null, how: `sede di guarnigione "${g.seat}" (${g.reliability}): ${g.source}` });
   }
   // posizioni già calcolate (divisioni iniziali delle nazioni minori, 25/11/2026: src/data/minorNations.js)
   for (const u of units) { const p = placements?.get(u.id); if (p && !entries.has(u.id)) place(u, { province: p.province, bank: p.bank, how: p.how }); }
   for (const u of units) {
     if (entries.has(u.id)) continue;
     if (u.station) unplaced.push({ unit: u.id, name: u.name, reason: `stazione "${u.station}" non riconducibile a una provincia` });
+    else if (isActiveAt(u, '1936-01-01', { policy: 'strict' })) unplaced.push({ unit: u.id, name: u.name, reason: u.commandLevel === 'high_command' ? 'comando di forza armata o flotta: nessuna provincia di terra' : 'nessuna fonte di stazionamento al 1/1/1936' });
   }
   return {
     schema: DEPLOYMENT_SCHEMA,

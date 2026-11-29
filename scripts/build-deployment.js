@@ -7,6 +7,7 @@ import { bankIndex } from '../src/data/moveNet.js';
 import { buildAdjacency } from '../src/data/adjacency.js';
 import { minorDeployment } from '../src/data/minorNations.js';
 import { loadProvinces } from './load-provinces.js';
+import { regionalGarrisons } from '../src/data/regionalGarrisons.js';
 
 const data = new URL('../data/', import.meta.url);
 const json = async (p) => JSON.parse(await readFile(new URL(p, data), 'utf8'));
@@ -28,7 +29,10 @@ export async function deploymentBuilt() {
   // nazioni minori (25/11/2026): capitale e province di confine
   const all = await loadProvinces(); // stessa collezione dell'adiacenza (tutti i file di data/provinces/)
   const minor = minorDeployment(units, { tiles: all.features.map((f) => f.properties), adjacency: buildAdjacency(all, await json('adjacency.json')), depots: await json('units/depots.json') });
-  return buildDeployment({ units, cities, provinces: features.map((f) => f.properties), garrisons, banks: bankIndex(features), cityLinks: await json('city_links.json'), placements: minor });
+  // sedi regionali 1936 (29/11/2026): regole esplicite, vedi src/data/regionalGarrisons.js
+  const csvText = await readFile(new URL('units/source/garrigioni_regionali_1936.csv', data), 'utf8');
+  const regional = regionalGarrisons({ units, cities, provinces: features.map((f) => f.properties), csvText });
+  return buildDeployment({ units, cities, provinces: features.map((f) => f.properties), garrisons: [...garrisons, ...regional], banks: bankIndex(features), cityLinks: await json('city_links.json'), placements: minor });
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -167,9 +167,9 @@
         "id": "USSR-VO-02",
         "name": "Distretto militare bielorusso",
         "district": "S36-USSR-002",
-        "province": "P_USSR_SMOLENSK",
+        "province": "P_USSR_MINSK",
         "level": 1,
-        "basis": "ESTIMATED: città sede del comando (Smolensk); il distretto non ha luogo in deployment_1936.json. [Probabile] sede del comando nel 1936 a Smolensk, poi Minsk"
+        "basis": "DERIVED: sede del comando dalla dislocazione 1936 (regola CSV garrigioni regionali, Bielorussia: Minsk; 29/11/2026). Prima era una stima su Smolensk, sostituita perché il distretto ora ha un luogo."
       },
       {
         "id": "USSR-VO-03",
@@ -207,9 +207,9 @@
         "id": "USSR-VO-07",
         "name": "Distretto militare del Caucaso Settentrionale",
         "district": "S36-USSR-007",
-        "province": "P_USSR_ROSTOV",
+        "province": "P_USSR_ABSHERON",
         "level": 1,
-        "basis": "ESTIMATED: città sede del comando (Rostov sul Don); il distretto non ha luogo in deployment_1936.json. [Probabile]"
+        "basis": "DERIVED: sede del comando dalla dislocazione 1936 (regola CSV garrigioni regionali, Caucaso: Baku; 29/11/2026). Prima era una stima su Rostov sul Don, sostituita perché il distretto ora ha un luogo."
       },
       {
         "id": "USSR-VO-08",
@@ -217,15 +217,15 @@
         "district": "S36-USSR-008",
         "province": "P_USSR_KVEMO_KARTLI",
         "level": 1,
-        "basis": "ESTIMATED: città sede del comando (Tiflis); il distretto non ha luogo in deployment_1936.json. [Probabile] Tiflis è nella provincia madre Kvemo Kartli del catalogo"
+        "basis": "DERIVED: sede del comando dalla dislocazione 1936 (regola CSV garrigioni regionali, Caucaso: Tbilisi = Tiflis, nella provincia Kvemo Kartli; 29/11/2026). Prima era una stima, ora sostituita perché il distretto ha un luogo."
       },
       {
         "id": "USSR-VO-09",
         "name": "Distretto militare dell'Asia Centrale",
         "district": "S36-USSR-009",
-        "province": "P_USSR_TASHKENT",
+        "province": "P_USSR_SAMARKAND",
         "level": 1,
-        "basis": "ESTIMATED: città sede del comando (Taškent); il distretto non ha luogo in deployment_1936.json. [Probabile]"
+        "basis": "DERIVED: sede del comando dalla dislocazione 1936 (regola CSV garrigioni regionali, Asia centrale: Samarcanda, Tashkent non nel catalogo; 29/11/2026). Prima era una stima su Taškent, sostituita perché il distretto ora ha un luogo."
       },
       {
         "id": "USSR-VO-10",

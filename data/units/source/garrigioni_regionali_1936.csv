@@ -1,0 +1,108 @@
+country,region,division_type,count,estimated_strength,garrison_location,hq,army_command,theater,source,certainty
+Francia,Nord-est,Fanteria metropolitana,6-8,60000-80000,"Metz, Nancy, Verdun, Sedan",Parigi,Ve Armée,Fronte occidentale,"SHD, Organisation de l'armée 1936-1937",Probabile
+Francia,Est,Fanteria e fortificazione,4-6,40000-60000,"Strasburgo, Mulhouse, Belfort",Parigi,Ve Armée,Fronte occidentale,SHD,Probabile
+Francia,Nord,Fanteria,3-4,30000-40000,"Lille, Amiens, Rouen",Parigi,Comandi regionali,Difesa nazionale,SHD,Probabile
+Francia,Centro,Fanteria e riserve,3-4,30000-40000,"Parigi, Orléans, Tours",Parigi,Comandi regionali,Difesa nazionale,SHD,Probabile
+Francia,Sud-est,Fanteria e alpina,3-4,30000-40000,"Lione, Grenoble, Marsiglia",Parigi,Comandi regionali,Difesa nazionale,SHD,Probabile
+Francia,Nord Africa,Coloniale e nordafricana,4-6,40000-60000,"Algeri, Orano, Casablanca, Tunisi",Algeri,Armée d'Afrique,Nord Africa,SHD,Probabile
+Francia,Levante,Coloniale,1-2,10000-20000,"Beirut, Damasco",Beirut,Armée du Levant,Levante,SHD,Probabile
+Francia,Indocina,Coloniale,1-2,10000-20000,"Hanoi, Saigon",Hanoi,Indochine française,Indocina,SHD,Probabile
+Germania,Renania,Fanteria e frontiera,6-8,60000-80000,"Colonia, Coblenza, Magonza, Karlsruhe",Berlino,Wehrkreise,Confine francese,"SHD, Renseignements armée allemande 1936",Certo
+Germania,Saar,Frontiera,2-3,20000-30000,"Saarbrücken, Treviri",Berlino,Wehrkreise,Confine francese,SHD,Certo
+Germania,Baviera,Fanteria e corazzata,4-6,40000-60000,"Monaco, Norimberga, Augusta",Berlino,Wehrkreise,Difesa nazionale,SHD,Probabile
+Germania,Sassonia,Fanteria,3-4,30000-40000,"Dresda, Lipsia, Chemnitz",Berlino,Wehrkreise,Difesa nazionale,SHD,Probabile
+Germania,Prussia orientale,Fanteria,2-3,20000-30000,"Königsberg, Allenstein",Berlino,Wehrkreise,Difesa nazionale,SHD,Probabile
+Germania,Brandeburgo,Fanteria e corazzata,3-4,30000-40000,"Berlino, Potsdam",Berlino,Wehrkreise,Difesa nazionale,SHD,Probabile
+Germania,Hannover,Fanteria,2-3,20000-30000,"Hannover, Brema",Hannover,Corpo d'armata,Difesa nazionale,Documenti d'archivio,Certo
+Germania,Wiesbaden,Fanteria,2-3,20000-30000,"Wiesbaden, Francoforte",Wiesbaden,Corpo d'armata,Difesa nazionale,Documenti d'archivio,Certo
+Regno Unito,Inghilterra meridionale,Fanteria regolare e Territorial Army,2-3,20000-30000,"Londra, Aldershot, Salisbury",Londra,War Office,Difesa nazionale,Army Orders 1936,Probabile
+Regno Unito,Inghilterra settentrionale,Fanteria regolare e Territorial Army,1-2,10000-20000,"York, Manchester, Leeds",Londra,War Office,Difesa nazionale,Army Orders 1936,Probabile
+Regno Unito,Scozia,Fanteria regolare e Territorial Army,1,10000,"Edimburgo, Glasgow",Londra,War Office,Difesa nazionale,Army Orders 1936,Probabile
+Regno Unito,Egitto,Fanteria e brigate,1-2,10000-20000,"Cairo, Alessandria, Ismailia, Canale",Cairo,British Troops in Egypt,Mediterraneo,British Military History,Probabile
+Regno Unito,Palestina,Brigate,1-2 brigate,5000-10000,"Gerusalemme, Haifa, Gaza",Gerusalemme,Palestine Command,Medio Oriente,British Military History,Probabile
+Regno Unito,India,Fanteria indiana e britannica,2-4,20000-40000,"Delhi, Calcutta, Bombay, Madras",Delhi,India Command,Asia,India Command records,Probabile
+Italia,Nord Italia,Metropolitana e alpina,10-15,100000-150000,"Milano, Torino, Verona, Udine",Roma,Comandi corpo d'armata,Difesa nazionale,Annuario Regio Esercito 1936,Probabile
+Italia,Centro Italia,Metropolitana,6-8,60000-80000,"Roma, Firenze, Bologna",Roma,Comandi corpo d'armata,Difesa nazionale,Annuario Regio Esercito 1936,Probabile
+Italia,Sud Italia,Metropolitana,6-8,60000-80000,"Napoli, Bari, Palermo",Roma,Comandi corpo d'armata,Difesa nazionale,Annuario Regio Esercito 1936,Probabile
+Italia,Libia,Coloniale,3-4,30000-40000,"Tripoli, Bengasi",Tripoli,Comando Libia,Nord Africa,Annuario Regio Esercito 1936,Probabile
+Italia,Eritrea,Coloniale e metropolitana,3-4,30000-40000,"Asmara, Massaua",Asmara,Comando AOI,Africa orientale,Ordini di battaglia AOI,Certo
+Italia,Somalia,Coloniale,2-3,20000-30000,"Mogadiscio, Chisimaio",Mogadiscio,Comando AOI,Africa orientale,Ordini di battaglia AOI,Probabile
+Italia,Albania,Fanteria,1-2,10000-20000,"Durazzo, Valona",Durazzo,Comando Albania,Balcani,Annuario Regio Esercito 1936,Probabile
+Italia,Spagna,Corpo di spedizione,2-3,20000-30000,Zone nazionaliste,Salamanca,CTV,Guerra civile spagnola,Archivi italiani,Probabile
+Polonia,Varsavia,Fanteria,4-6,40000-60000,"Varsavia, Modlin",Varsavia,Comandi armate,Difesa nazionale,Stime d'epoca,Probabile
+Polonia,Poznań,Fanteria,3-4,30000-40000,"Poznań, Bydgoszcz",Varsavia,Comandi armate,Difesa nazionale,Stime d'epoca,Probabile
+Polonia,Cracovia,Fanteria,3-4,30000-40000,"Cracovia, Katowice",Varsavia,Comandi armate,Difesa nazionale,Stime d'epoca,Probabile
+Polonia,Toruń,Fanteria,2-3,20000-30000,"Toruń, Grudziądz",Varsavia,Comandi armate,Difesa nazionale,Stime d'epoca,Probabile
+Polonia,Lwów,Fanteria,3-4,30000-40000,"Leopoli, Tarnopol",Varsavia,Comandi armate,Difesa nazionale,Stime d'epoca,Probabile
+Polonia,Confine orientale,Cavalleria e fanteria,2-3,20000-30000,"Baranowicze, Brześć",Varsavia,Comandi armate,Difesa nazionale,Stime d'epoca,Probabile
+Belgio,Fiandre,Fanteria,3-4,30000-40000,"Bruxelles, Anversa, Gand",Bruxelles,Comandi corpo d'armata,Difesa nazionale,Stime d'epoca,Probabile
+Belgio,Vallonia,Fanteria,3-4,30000-40000,"Liegi, Namur, Charleroi",Bruxelles,Comandi corpo d'armata,Difesa nazionale,Stime d'epoca,Probabile
+Paesi Bassi,Randstad,Fanteria,3-4,30000-40000,"Amsterdam, Rotterdam, L'Aia",L'Aia,Comandi corpo d'armata,Difesa nazionale,Stime d'epoca,Probabile
+Paesi Bassi,Sud,Fanteria,2-3,20000-30000,"Eindhoven, Maastricht",L'Aia,Comandi corpo d'armata,Difesa nazionale,Stime d'epoca,Probabile
+Cecoslovacchia,Boemia,Fanteria e frontiera,6-8,60000-80000,"Praga, Plzeň, Brno",Praga,Comandi armate,Difesa nazionale,Stime d'epoca,Probabile
+Cecoslovacchia,Moravia,Fanteria,3-4,30000-40000,"Brno, Olomouc",Praga,Comandi armate,Difesa nazionale,Stime d'epoca,Probabile
+Cecoslovacchia,Slovacchia,Fanteria,2-3,20000-30000,"Bratislava, Košice",Praga,Comandi armate,Difesa nazionale,Stime d'epoca,Probabile
+Austria,Est,Brigate miste,2-3 brigate,15000-20000,"Vienna, Graz",Vienna,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Austria,Ovest,Brigate miste,2-3 brigate,15000-20000,"Innsbruck, Linz",Vienna,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Ungheria,Centro,Brigate miste,2-3 brigate,15000-20000,"Budapest, Székesfehérvár",Budapest,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Ungheria,Est,Brigate miste,2-3 brigate,15000-20000,"Debrecen, Szeged",Budapest,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Svizzera,Alpi,Fanteria e montagna,4-6,40000-60000,"Berna, Zurigo, Ginevra",Berna,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Danimarca,Jutland,Fanteria,1-2,10000-20000,"Aarhus, Aalborg",Copenaghen,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Danimarca,Selandia,Fanteria,1-2,10000-20000,"Copenaghen, Roskilde",Copenaghen,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Norvegia,Sud,Fanteria,2-3,20000-30000,"Oslo, Bergen",Oslo,Distretti militari,Difesa nazionale,Stime d'epoca,Probabile
+Norvegia,Centro,Fanteria,1-2,10000-20000,Trondheim,Oslo,Distretti militari,Difesa nazionale,Stime d'epoca,Probabile
+Norvegia,Nord,Fanteria,1-2,10000-20000,"Narvik, Tromsø",Oslo,Distretti militari,Difesa nazionale,Stime d'epoca,Probabile
+Svezia,Centro,Fanteria,2-3,20000-30000,"Stoccolma, Uppsala",Stoccolma,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Svezia,Ovest,Fanteria,1-2,10000-20000,Gotemburgo,Stoccolma,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Svezia,Nord,Fanteria,1-2,10000-20000,"Östersund, Boden",Stoccolma,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Finlandia,Sud,Fanteria,3-4,30000-40000,"Helsinki, Turku",Helsinki,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Finlandia,Est,Fanteria,3-4,30000-40000,"Viipuri, Carelia",Helsinki,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Estonia,Nord,Fanteria,2-3,20000-30000,"Tallinn, Narva",Tallinn,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Lettonia,Centro,Fanteria,3-4,30000-40000,"Riga, Daugavpils",Riga,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Lituania,Centro,Fanteria,2-3,20000-30000,"Kaunas, Vilnius",Kaunas,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Irlanda,Est,Fanteria,1,7000,Dublino,Dublino,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Irlanda,Sud,Fanteria,1,7000,Cork,Dublino,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Portogallo,Centro,Fanteria,2-3,20000-30000,"Lisbona, Porto",Lisbona,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Portogallo,Colonie,Battaglioni coloniali,2-3,20000-30000,"Luanda, Maputo, Bissau",Lisbona,Comandi coloniali,Africa,Stime d'epoca,Probabile
+Spagna,Centro,Fanteria repubblicana,3-5,30000-50000,"Madrid, Toledo",Madrid,Esercito repubblicano,Guerra civile,Stime d'epoca,Probabile
+Spagna,Nord,Fanteria nazionalista,3-5,30000-50000,"Burgos, Pamplona, Vitoria",Burgos,Esercito nazionalista,Guerra civile,Stime d'epoca,Probabile
+Spagna,Est,Fanteria repubblicana,3-5,30000-50000,"Barcellona, Valencia",Valencia,Esercito repubblicano,Guerra civile,Stime d'epoca,Probabile
+Spagna,Sud,Fanteria nazionalista,3-5,30000-50000,"Siviglia, Cordoba",Siviglia,Esercito nazionalista,Guerra civile,Stime d'epoca,Probabile
+Grecia,Centro,Fanteria,4-6,40000-60000,"Atene, Salonicco",Atene,Comandi armate,Difesa nazionale,Stime d'epoca,Probabile
+Grecia,Nord,Fanteria e cavalleria,3-4,30000-40000,"Salonicco, Kavala",Atene,Comandi armate,Difesa nazionale,Stime d'epoca,Probabile
+Albania,Centro,Fanteria,0-1,5000-10000,"Tirana, Durazzo",Tirana,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Bulgaria,Centro,Fanteria,3-4,30000-40000,"Sofia, Plovdiv",Sofia,Comandi armate,Difesa nazionale,Stime d'epoca,Probabile
+Bulgaria,Nord,Fanteria,2-3,20000-30000,"Ruse, Varna",Sofia,Comandi armate,Difesa nazionale,Stime d'epoca,Probabile
+Romania,Centro,Fanteria,6-8,60000-80000,"Bucarest, Ploiești",Bucarest,Comandi armate,Difesa nazionale,Stime d'epoca,Probabile
+Romania,Transilvania,Fanteria e cavalleria,4-6,40000-60000,"Cluj, Brașov",Bucarest,Comandi armate,Difesa nazionale,Stime d'epoca,Probabile
+Jugoslavia,Serbia,Fanteria,4-6,40000-60000,"Belgrado, Niš",Belgrado,Comandi armate,Difesa nazionale,Stime d'epoca,Probabile
+Jugoslavia,Croazia,Fanteria,3-4,30000-40000,"Zagabria, Spalato",Belgrado,Comandi armate,Difesa nazionale,Stime d'epoca,Probabile
+Jugoslavia,Slovenia,Fanteria,2-3,20000-30000,"Lubiana, Maribor",Belgrado,Comandi armate,Difesa nazionale,Stime d'epoca,Probabile
+Jugoslavia,Macedonia,Fanteria,2-3,20000-30000,"Skopje, Bitola",Belgrado,Comandi armate,Difesa nazionale,Stime d'epoca,Probabile
+Unione Sovietica,Fronte occidentale,Fucilieri,10-15,100000-150000,"Minsk, Smolensk, Kiev",Mosca,Distretti militari,Difesa nazionale,Stime d'epoca,Probabile
+Unione Sovietica,Ucraina,Fucilieri e cavalleria,8-12,80000-120000,"Kiev, Odessa, Charkiv",Kiev,Distretti militari,Difesa nazionale,Stime d'epoca,Probabile
+Unione Sovietica,Bielorussia,Fucilieri,4-6,40000-60000,"Minsk, Bobruisk",Minsk,Distretti militari,Difesa nazionale,Stime d'epoca,Probabile
+Unione Sovietica,Caucaso,Fucilieri e montagna,3-5,30000-50000,"Tbilisi, Baku",Tbilisi,Distretti militari,Difesa nazionale,Stime d'epoca,Probabile
+Unione Sovietica,Asia centrale,Fucilieri,3-5,30000-50000,"Tashkent, Samarcanda",Tashkent,Distretti militari,Difesa nazionale,Stime d'epoca,Probabile
+Unione Sovietica,Estremo Oriente,Fucilieri e corazzate,5-8,50000-80000,"Chabarovsk, Vladivostok",Chabarovsk,Distretti militari,Estremo Oriente,Stime d'epoca,Probabile
+Stati Uniti,Continentale,Fanteria regolare e Guardia Nazionale,4-6,40000-60000,Forti e basi negli USA,Washington,War Department,Difesa nazionale,US Army Order of Battle 1919-1941,Probabile
+Stati Uniti,Panama,Fanteria,1,10000,Zona del Canale,Balboa,Panama Canal Department,Caribbean,US Army Order of Battle,Probabile
+Stati Uniti,Filippine,Fanteria e cavalleria,1-2,10000-20000,"Manila, Fort Stotsenberg",Manila,Philippine Department,Pacifico,US Army Order of Battle,Probabile
+Messico,Centro,Fanteria federale,3-5,30000-50000,"Città del Messico, Puebla, Toluca",Città del Messico,Comandanze militari,Difesa nazionale,Stime d'epoca,Probabile
+Messico,Nord,Fanteria federale,2-4,20000-40000,"Monterrey, Chihuahua",Città del Messico,Comandanze militari,Difesa nazionale,Stime d'epoca,Probabile
+Argentina,Centro,Fanteria,4-6,40000-60000,"Buenos Aires, Córdoba",Buenos Aires,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Brasile,Sudest,Fanteria,4-6,40000-60000,"Rio de Janeiro, São Paulo",Rio de Janeiro,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Cile,Centro,Fanteria,2-3,20000-30000,"Santiago, Valparaíso",Santiago,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+Perù,Centro,Fanteria,1-2,10000-20000,Lima,Lima,Comandi militari,Difesa nazionale,Stime d'epoca,Probabile
+India,Nord,Fanteria britannica e indiana,4-6,40000-60000,"Delhi, Rawalpindi, Lahore",Delhi,India Command,Asia,Thacker's Indian Directory 1936,Probabile
+India,Centro,Fanteria britannica e indiana,2-4,20000-40000,"Bombay, Madras",Delhi,India Command,Asia,Thacker's Indian Directory 1936,Probabile
+India,Est,Fanteria britannica e indiana,2-3,20000-30000,"Calcutta, Rangoon",Delhi,India Command,Asia,Thacker's Indian Directory 1936,Probabile
+Australia,Est,Fanteria,2-3,20000-30000,"Sydney, Melbourne",Melbourne,Comandi militari,Pacifico,Stime d'epoca,Probabile
+Nuova Zelanda,Nord,Fanteria,1-2,10000-20000,"Wellington, Auckland",Wellington,Comandi militari,Pacifico,Stime d'epoca,Probabile
+Filippine,Luzon,Fanteria filippina e USA,1-2,10000-20000,"Manila, Fort Stotsenberg",Manila,Philippine Department,Pacifico,US Army Order of Battle,Probabile
+Indie olandesi,Java,Fanteria coloniale,2-3,20000-30000,"Batavia, Bandung",Batavia,KNIL,Pacifico,Stime d'epoca,Probabile
+Giappone,Honshu,Fanteria,6-10,60000-100000,"Tokyo, Osaka, Nagoya",Tokyo,Comandi armate,Difesa nazionale,Stime d'epoca,Probabile
+Giappone,Manciuria,Fanteria e corazzata,4-6,40000-60000,"Changchun, Xinjing",Changchun,Armata del Kwantung,Manciuria,"JACAR, Kwantung Army order",Probabile
+Giappone,Cina,Fanteria,3-5,30000-50000,"Pechino, Tientsin",Pechino,China Garrison Army,Cina,Stime d'epoca,Probabile
+Giappone,Corea,Fanteria,1-2,10000-20000,"Seoul, Pyongyang",Seoul,Chosen Army,Corea,Stime d'epoca,Probabile
+Giappone,Taiwan,Fanteria,1,10000,Taipei,Taipei,Taiwan Army,Taiwan,Stime d'epoca,Probabile

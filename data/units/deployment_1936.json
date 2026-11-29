@@ -967,6 +967,30 @@
    "how": "stazione \"Meurthe-et-Moselle / Nancy\": città nancy del catalogo"
   },
   {
+   "unit": "S36-FRA-016",
+   "name": "1re Division de cavalerie",
+   "province": "P_FRA_BAS_RHIN",
+   "how": "sede di guarnigione \"Strasburgo\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Francia – Est (Strasburgo, Mulhouse, Belfort)"
+  },
+  {
+   "unit": "S36-FRA-017",
+   "name": "2e Division de cavalerie",
+   "province": "P_FRA_BAS_RHIN",
+   "how": "sede di guarnigione \"Strasburgo\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Francia – Est (Strasburgo, Mulhouse, Belfort)"
+  },
+  {
+   "unit": "S36-FRA-018",
+   "name": "3e Division de cavalerie",
+   "province": "P_FRA_BAS_RHIN",
+   "how": "sede di guarnigione \"Strasburgo\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Francia – Est (Strasburgo, Mulhouse, Belfort)"
+  },
+  {
+   "unit": "S36-FRA-019",
+   "name": "4e Division de cavalerie",
+   "province": "P_FRA_BAS_RHIN",
+   "how": "sede di guarnigione \"Strasburgo\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Francia – Est (Strasburgo, Mulhouse, Belfort)"
+  },
+  {
    "unit": "S36-GRC-001",
    "name": "1ª Divisione di fanteria",
    "province": "P_GRC_ATTIKI",
@@ -1626,6 +1650,12 @@
    "how": "stazione \"Leningrado\": città leningrado del catalogo"
   },
   {
+   "unit": "S36-USSR-002",
+   "name": "Distretto militare bielorusso",
+   "province": "P_USSR_MINSK",
+   "how": "sede di guarnigione \"Minsk\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Bielorussia (Minsk, Bobruisk)"
+  },
+  {
    "unit": "S36-USSR-003",
    "name": "Distretto militare di Kiev",
    "province": "P_USSR_KIEV",
@@ -1637,6 +1667,70 @@
    "name": "Distretto militare di Mosca",
    "province": "P_USSR_MOSKOVSKAYA",
    "how": "stazione \"Mosca\": città mosca del catalogo"
+  },
+  {
+   "unit": "S36-USSR-005",
+   "name": "Distretto militare del Volga",
+   "province": "P_USSR_SAMARA",
+   "how": "sede di guarnigione \"Kuibyshev\" (bassa): conoscenza generale, sede del distretto del Volga (Kuibyshev), non nel CSV"
+  },
+  {
+   "unit": "S36-USSR-006",
+   "name": "Distretto militare degli Urali",
+   "province": "P_USSR_SVERDLOVSK",
+   "how": "sede di guarnigione \"Sverdlovsk\" (bassa): conoscenza generale, sede del distretto degli Urali, non nel CSV"
+  },
+  {
+   "unit": "S36-USSR-007",
+   "name": "Distretto militare del Caucaso Settentrionale",
+   "province": "P_USSR_ABSHERON",
+   "how": "sede di guarnigione \"Baku\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Caucaso (Tbilisi, Baku)"
+  },
+  {
+   "unit": "S36-USSR-008",
+   "name": "Distretto militare transcaucasico",
+   "province": "P_USSR_KVEMO_KARTLI",
+   "bank": "P_USSR_KVEMO_KARTLI_SP2",
+   "how": "sede di guarnigione \"Tbilisi\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Caucaso (Tbilisi, Baku)"
+  },
+  {
+   "unit": "S36-USSR-009",
+   "name": "Distretto militare dell'Asia Centrale",
+   "province": "P_USSR_SAMARKAND",
+   "how": "sede di guarnigione \"Samarcanda\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Asia centrale (Tashkent, Samarcanda)"
+  },
+  {
+   "unit": "S36-USSR-010",
+   "name": "Distretto militare siberiano",
+   "province": "P_USSR_NOVOSIBIRSK",
+   "bank": "P_USSR_NOVOSIBIRSK_SP1",
+   "how": "sede di guarnigione \"Novosibirsk\" (bassa): conoscenza generale, sede del distretto siberiano (Novosibirsk), non nel CSV"
+  },
+  {
+   "unit": "S36-USSR-012",
+   "name": "Armata speciale del Distretto dell'Estremo Oriente",
+   "province": "P_USSR_KHABAROVSK",
+   "bank": "P_USSR_KHABAROVSK_SP7",
+   "how": "sede di guarnigione \"Chabarovsk\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Estremo Oriente (Chabarovsk, Vladivostok)"
+  },
+  {
+   "unit": "S36-USSR-047",
+   "name": "1ª Brigata aviotrasportata",
+   "province": "P_USSR_LENINGRAD",
+   "how": "sede di guarnigione \"Leningrado\" (bassa): conoscenza generale, sede del distretto di Leningrado, non nel CSV"
+  },
+  {
+   "unit": "S36-USSR-048",
+   "name": "2ª Brigata aviotrasportata",
+   "province": "P_USSR_MINSK",
+   "how": "sede di guarnigione \"Minsk\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Bielorussia (Minsk, Bobruisk)"
+  },
+  {
+   "unit": "S36-USSR-049",
+   "name": "3ª Brigata aviotrasportata",
+   "province": "P_USSR_KIEV",
+   "bank": "P_USSR_KIEV_SP2",
+   "how": "sede di guarnigione \"Kiev\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Ucraina (Kiev, Odessa, Charkiv)"
   },
   {
    "unit": "S36-VEN-001",
@@ -1752,6 +1846,33 @@
    "name": "10e Division d'Infanterie",
    "province": "P_FRA_ILLE_ET_VILAINE",
    "how": "stazione \"Ille-et-Vilaine / Rennes\": città rennes del catalogo"
+  },
+  {
+   "unit": "U00031",
+   "name": "14e Division d'Infanterie",
+   "province": "P_FRA_RHONE",
+   "bank": "P_FRA_RHONE_SP1",
+   "how": "sede di guarnigione \"Lione\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Francia – Sud-est (Lione, Grenoble, Marsiglia)"
+  },
+  {
+   "unit": "U00033",
+   "name": "19e Division d'Infanterie",
+   "province": "P_ALG_ALGER",
+   "how": "sede di guarnigione \"Algeri\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Francia – Nord Africa (Algeri, Orano, Casablanca, Tunisi)"
+  },
+  {
+   "unit": "U00035",
+   "name": "1re Division d'Infanterie",
+   "province": "P_FRA_NORD",
+   "bank": "P_FRA_NORD_SP1",
+   "how": "sede di guarnigione \"Lilla\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Francia – Nord (Lille, Amiens, Rouen)"
+  },
+  {
+   "unit": "U00044",
+   "name": "2e Division d'Infanterie",
+   "province": "P_FRA_SOMME",
+   "bank": "P_FRA_SOMME_SP2",
+   "how": "sede di guarnigione \"Amiens\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Francia – Nord (Lille, Amiens, Rouen)"
   },
   {
    "unit": "U00060",
@@ -1961,6 +2082,102 @@
    "name": "9. Infanterie-Division",
    "province": "P_DEU_KURHESSEN",
    "how": "nel luogo del corpo d'armata IX. Armeekorps (assegnazione dalla nota del corpo, indicativa)"
+  },
+  {
+   "unit": "U00125",
+   "name": "Kwantung Army",
+   "province": "P_MAN_JILIN",
+   "how": "sede di guarnigione \"Changchun\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Giappone – Manciuria (Changchun, Xinjing)"
+  },
+  {
+   "unit": "U00126",
+   "name": "10th Division",
+   "province": "P_JPN_TOKYO",
+   "how": "sede di guarnigione \"Tokyo\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Giappone – Honshu (Tokyo, Osaka, Nagoya)"
+  },
+  {
+   "unit": "U00127",
+   "name": "11th Division",
+   "province": "P_JPN_OSAKA_PREFECTURE",
+   "how": "sede di guarnigione \"Osaka\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Giappone – Honshu (Tokyo, Osaka, Nagoya)"
+  },
+  {
+   "unit": "U00128",
+   "name": "12th Division",
+   "province": "P_JPN_AICHI_PREFECTURE",
+   "how": "sede di guarnigione \"Nagoya\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Giappone – Honshu (Tokyo, Osaka, Nagoya)"
+  },
+  {
+   "unit": "U00129",
+   "name": "13th Division",
+   "province": "P_JPN_TOKYO",
+   "how": "sede di guarnigione \"Tokyo\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Giappone – Honshu (Tokyo, Osaka, Nagoya)"
+  },
+  {
+   "unit": "U00130",
+   "name": "14th Division",
+   "province": "P_JPN_OSAKA_PREFECTURE",
+   "how": "sede di guarnigione \"Osaka\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Giappone – Honshu (Tokyo, Osaka, Nagoya)"
+  },
+  {
+   "unit": "U00131",
+   "name": "18th Division",
+   "province": "P_JPN_AICHI_PREFECTURE",
+   "how": "sede di guarnigione \"Nagoya\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Giappone – Honshu (Tokyo, Osaka, Nagoya)"
+  },
+  {
+   "unit": "U00132",
+   "name": "1st Division",
+   "province": "P_JPN_TOKYO",
+   "how": "sede di guarnigione \"Tokyo\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Giappone – Honshu (Tokyo, Osaka, Nagoya)"
+  },
+  {
+   "unit": "U00133",
+   "name": "2nd Division",
+   "province": "P_JPN_OSAKA_PREFECTURE",
+   "how": "sede di guarnigione \"Osaka\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Giappone – Honshu (Tokyo, Osaka, Nagoya)"
+  },
+  {
+   "unit": "U00134",
+   "name": "3rd Division",
+   "province": "P_JPN_AICHI_PREFECTURE",
+   "how": "sede di guarnigione \"Nagoya\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Giappone – Honshu (Tokyo, Osaka, Nagoya)"
+  },
+  {
+   "unit": "U00135",
+   "name": "4th Division",
+   "province": "P_JPN_TOKYO",
+   "how": "sede di guarnigione \"Tokyo\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Giappone – Honshu (Tokyo, Osaka, Nagoya)"
+  },
+  {
+   "unit": "U00136",
+   "name": "5th Division",
+   "province": "P_JPN_OSAKA_PREFECTURE",
+   "how": "sede di guarnigione \"Osaka\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Giappone – Honshu (Tokyo, Osaka, Nagoya)"
+  },
+  {
+   "unit": "U00137",
+   "name": "6th Division",
+   "province": "P_JPN_AICHI_PREFECTURE",
+   "how": "sede di guarnigione \"Nagoya\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Giappone – Honshu (Tokyo, Osaka, Nagoya)"
+  },
+  {
+   "unit": "U00138",
+   "name": "7th Division",
+   "province": "P_JPN_TOKYO",
+   "how": "sede di guarnigione \"Tokyo\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Giappone – Honshu (Tokyo, Osaka, Nagoya)"
+  },
+  {
+   "unit": "U00139",
+   "name": "8th Division",
+   "province": "P_JPN_OSAKA_PREFECTURE",
+   "how": "sede di guarnigione \"Osaka\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Giappone – Honshu (Tokyo, Osaka, Nagoya)"
+  },
+  {
+   "unit": "U00140",
+   "name": "9th Division",
+   "province": "P_JPN_AICHI_PREFECTURE",
+   "how": "sede di guarnigione \"Nagoya\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Giappone – Honshu (Tokyo, Osaka, Nagoya)"
   },
   {
    "unit": "U00185",
@@ -2197,68 +2414,119 @@
    "name": "2nd Infantry Division",
    "province": "P_GBR_HAMPSHIRE",
    "how": "Aldershot Command (britishmilitaryhistory.co.uk, Aldershot 1930-1938: 1ª e 2ª divisione ad Aldershot); Aldershot è nell'Hampshire"
+  },
+  {
+   "unit": "U00265",
+   "name": "1st Rifle Division",
+   "province": "P_USSR_MINSK",
+   "how": "sede di guarnigione \"Minsk\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Fronte occidentale (Minsk, Smolensk, Kiev)"
+  },
+  {
+   "unit": "U00266",
+   "name": "24th Rifle Division",
+   "province": "P_USSR_SMOLENSK",
+   "bank": "P_USSR_SMOLENSK_SP3",
+   "how": "sede di guarnigione \"Smolensk\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Fronte occidentale (Minsk, Smolensk, Kiev)"
+  },
+  {
+   "unit": "U00267",
+   "name": "24th Tank Brigade",
+   "province": "P_USSR_KIEV",
+   "bank": "P_USSR_KIEV_SP2",
+   "how": "sede di guarnigione \"Kiev\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Fronte occidentale (Minsk, Smolensk, Kiev)"
+  },
+  {
+   "unit": "U00268",
+   "name": "25th Rifle Division",
+   "province": "P_USSR_MINSK",
+   "how": "sede di guarnigione \"Minsk\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Fronte occidentale (Minsk, Smolensk, Kiev)"
+  },
+  {
+   "unit": "U00269",
+   "name": "29th Rifle Division",
+   "province": "P_USSR_SMOLENSK",
+   "bank": "P_USSR_SMOLENSK_SP3",
+   "how": "sede di guarnigione \"Smolensk\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Fronte occidentale (Minsk, Smolensk, Kiev)"
+  },
+  {
+   "unit": "U00270",
+   "name": "2nd Rifle Division",
+   "province": "P_USSR_KIEV",
+   "bank": "P_USSR_KIEV_SP2",
+   "how": "sede di guarnigione \"Kiev\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Fronte occidentale (Minsk, Smolensk, Kiev)"
+  },
+  {
+   "unit": "U00271",
+   "name": "32nd Rifle Division",
+   "province": "P_USSR_MINSK",
+   "how": "sede di guarnigione \"Minsk\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Fronte occidentale (Minsk, Smolensk, Kiev)"
+  },
+  {
+   "unit": "U00272",
+   "name": "34th Rifle Division",
+   "province": "P_USSR_SMOLENSK",
+   "bank": "P_USSR_SMOLENSK_SP3",
+   "how": "sede di guarnigione \"Smolensk\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Fronte occidentale (Minsk, Smolensk, Kiev)"
+  },
+  {
+   "unit": "U00273",
+   "name": "36th Rifle Division",
+   "province": "P_USSR_KIEV",
+   "bank": "P_USSR_KIEV_SP2",
+   "how": "sede di guarnigione \"Kiev\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Fronte occidentale (Minsk, Smolensk, Kiev)"
+  },
+  {
+   "unit": "U00274",
+   "name": "44th Rifle Division",
+   "province": "P_USSR_MINSK",
+   "how": "sede di guarnigione \"Minsk\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Fronte occidentale (Minsk, Smolensk, Kiev)"
+  },
+  {
+   "unit": "U00275",
+   "name": "4th Rifle Division",
+   "province": "P_USSR_SMOLENSK",
+   "bank": "P_USSR_SMOLENSK_SP3",
+   "how": "sede di guarnigione \"Smolensk\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Fronte occidentale (Minsk, Smolensk, Kiev)"
+  },
+  {
+   "unit": "U00276",
+   "name": "5th Rifle Division",
+   "province": "P_USSR_KIEV",
+   "bank": "P_USSR_KIEV_SP2",
+   "how": "sede di guarnigione \"Kiev\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Fronte occidentale (Minsk, Smolensk, Kiev)"
+  },
+  {
+   "unit": "U00277",
+   "name": "62nd Rifle Division",
+   "province": "P_USSR_MINSK",
+   "how": "sede di guarnigione \"Minsk\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Fronte occidentale (Minsk, Smolensk, Kiev)"
+  },
+  {
+   "unit": "U00278",
+   "name": "67th Rifle Division",
+   "province": "P_USSR_SMOLENSK",
+   "bank": "P_USSR_SMOLENSK_SP3",
+   "how": "sede di guarnigione \"Smolensk\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Fronte occidentale (Minsk, Smolensk, Kiev)"
+  },
+  {
+   "unit": "U00279",
+   "name": "7th Rifle Division",
+   "province": "P_USSR_KIEV",
+   "bank": "P_USSR_KIEV_SP2",
+   "how": "sede di guarnigione \"Kiev\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Fronte occidentale (Minsk, Smolensk, Kiev)"
+  },
+  {
+   "unit": "U00280",
+   "name": "9th Rifle Division",
+   "province": "P_USSR_MINSK",
+   "how": "sede di guarnigione \"Minsk\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Fronte occidentale (Minsk, Smolensk, Kiev)"
   }
  ],
  "unplaced": [
   {
-   "unit": "S36-FRA-016",
-   "name": "1re Division de cavalerie",
-   "reason": "stazione \"Francia orientale\" non riconducibile a una provincia"
-  },
-  {
-   "unit": "S36-FRA-017",
-   "name": "2e Division de cavalerie",
-   "reason": "stazione \"Francia orientale\" non riconducibile a una provincia"
-  },
-  {
-   "unit": "S36-FRA-018",
-   "name": "3e Division de cavalerie",
-   "reason": "stazione \"Francia orientale\" non riconducibile a una provincia"
-  },
-  {
-   "unit": "S36-FRA-019",
-   "name": "4e Division de cavalerie",
-   "reason": "stazione \"Francia orientale\" non riconducibile a una provincia"
-  },
-  {
    "unit": "S36-FRA-020",
    "name": "5e Division de cavalerie",
    "reason": "stazione \"Francia orientale\" non riconducibile a una provincia"
-  },
-  {
-   "unit": "S36-USSR-002",
-   "name": "Distretto militare bielorusso",
-   "reason": "stazione \"bielorusso\" non riconducibile a una provincia"
-  },
-  {
-   "unit": "S36-USSR-005",
-   "name": "Distretto militare del Volga",
-   "reason": "stazione \"del Volga\" non riconducibile a una provincia"
-  },
-  {
-   "unit": "S36-USSR-006",
-   "name": "Distretto militare degli Urali",
-   "reason": "stazione \"degli Urali\" non riconducibile a una provincia"
-  },
-  {
-   "unit": "S36-USSR-007",
-   "name": "Distretto militare del Caucaso Settentrionale",
-   "reason": "stazione \"del Caucaso Settentrionale\" non riconducibile a una provincia"
-  },
-  {
-   "unit": "S36-USSR-008",
-   "name": "Distretto militare transcaucasico",
-   "reason": "stazione \"transcaucasico\" non riconducibile a una provincia"
-  },
-  {
-   "unit": "S36-USSR-009",
-   "name": "Distretto militare dell'Asia Centrale",
-   "reason": "stazione \"dell'Asia Centrale\" non riconducibile a una provincia"
-  },
-  {
-   "unit": "S36-USSR-010",
-   "name": "Distretto militare siberiano",
-   "reason": "stazione \"siberiano\" non riconducibile a una provincia"
   },
   {
    "unit": "S36-USSR-011",
@@ -2266,49 +2534,19 @@
    "reason": "stazione \"transbaikalico\" non riconducibile a una provincia"
   },
   {
-   "unit": "S36-USSR-012",
-   "name": "Armata speciale del Distretto dell'Estremo Oriente",
-   "reason": "stazione \"Estremo Oriente\" non riconducibile a una provincia"
+   "unit": "U00018",
+   "name": "Armée de l'Air",
+   "reason": "comando di forza armata o flotta: nessuna provincia di terra"
   },
   {
-   "unit": "S36-USSR-047",
-   "name": "1ª Brigata aviotrasportata",
-   "reason": "stazione \"Distretto militare di Leningrado\" non riconducibile a una provincia"
-  },
-  {
-   "unit": "S36-USSR-048",
-   "name": "2ª Brigata aviotrasportata",
-   "reason": "stazione \"Distretto militare bielorusso\" non riconducibile a una provincia"
-  },
-  {
-   "unit": "S36-USSR-049",
-   "name": "3ª Brigata aviotrasportata",
-   "reason": "stazione \"Distretto militare di Kiev\" non riconducibile a una provincia"
-  },
-  {
-   "unit": "U00031",
-   "name": "14e Division d'Infanterie",
-   "reason": "stazione \"Rhône / Lyon\" non riconducibile a una provincia"
-  },
-  {
-   "unit": "U00033",
-   "name": "19e Division d'Infanterie",
-   "reason": "stazione \"Algeri / Algeria\" non riconducibile a una provincia"
-  },
-  {
-   "unit": "U00035",
-   "name": "1re Division d'Infanterie",
-   "reason": "stazione \"Nord / Lille\" non riconducibile a una provincia"
+   "unit": "U00019",
+   "name": "Marine Nationale",
+   "reason": "comando di forza armata o flotta: nessuna provincia di terra"
   },
   {
    "unit": "U00036",
    "name": "1re Division d'Infanterie Coloniale",
    "reason": "stazione \"Francia / impero coloniale\" non riconducibile a una provincia"
-  },
-  {
-   "unit": "U00044",
-   "name": "2e Division d'Infanterie",
-   "reason": "stazione \"Somme / Amiens\" non riconducibile a una provincia"
   },
   {
    "unit": "U00045",
@@ -2324,6 +2562,106 @@
    "unit": "U00049",
    "name": "4e Division d'Infanterie Coloniale",
    "reason": "stazione \"Francia / impero coloniale\" non riconducibile a una provincia"
+  },
+  {
+   "unit": "U00056",
+   "name": "Kriegsmarine",
+   "reason": "comando di forza armata o flotta: nessuna provincia di terra"
+  },
+  {
+   "unit": "U00057",
+   "name": "Luftwaffe",
+   "reason": "comando di forza armata o flotta: nessuna provincia di terra"
+  },
+  {
+   "unit": "U00058",
+   "name": "OKH",
+   "reason": "comando di forza armata o flotta: nessuna provincia di terra"
+  },
+  {
+   "unit": "U00078",
+   "name": "23. Infanterie-Division",
+   "reason": "nessuna fonte di stazionamento al 1/1/1936"
+  },
+  {
+   "unit": "U00123",
+   "name": "Combined Fleet",
+   "reason": "comando di forza armata o flotta: nessuna provincia di terra"
+  },
+  {
+   "unit": "U00181",
+   "name": "1ª Squadra",
+   "reason": "comando di forza armata o flotta: nessuna provincia di terra"
+  },
+  {
+   "unit": "U00182",
+   "name": "2ª Squadra",
+   "reason": "comando di forza armata o flotta: nessuna provincia di terra"
+  },
+  {
+   "unit": "U00183",
+   "name": "Comando Supremo",
+   "reason": "comando di forza armata o flotta: nessuna provincia di terra"
+  },
+  {
+   "unit": "U00184",
+   "name": "Regia Aeronautica",
+   "reason": "comando di forza armata o flotta: nessuna provincia di terra"
+  },
+  {
+   "unit": "U00221",
+   "name": "RAF",
+   "reason": "comando di forza armata o flotta: nessuna provincia di terra"
+  },
+  {
+   "unit": "U00222",
+   "name": "Royal Navy",
+   "reason": "comando di forza armata o flotta: nessuna provincia di terra"
+  },
+  {
+   "unit": "U00225",
+   "name": "3rd Infantry Division",
+   "reason": "nessuna fonte di stazionamento al 1/1/1936"
+  },
+  {
+   "unit": "U00226",
+   "name": "4th Infantry Division",
+   "reason": "nessuna fonte di stazionamento al 1/1/1936"
+  },
+  {
+   "unit": "U00227",
+   "name": "5th Infantry Division",
+   "reason": "nessuna fonte di stazionamento al 1/1/1936"
+  },
+  {
+   "unit": "U00263",
+   "name": "Black Sea Fleet",
+   "reason": "comando di forza armata o flotta: nessuna provincia di terra"
+  },
+  {
+   "unit": "U00304",
+   "name": "US Marine Corps",
+   "reason": "comando di forza armata o flotta: nessuna provincia di terra"
+  },
+  {
+   "unit": "U00305",
+   "name": "US Navy",
+   "reason": "comando di forza armata o flotta: nessuna provincia di terra"
+  },
+  {
+   "unit": "U00306",
+   "name": "1st Infantry Division",
+   "reason": "nessuna fonte di stazionamento al 1/1/1936"
+  },
+  {
+   "unit": "U00307",
+   "name": "2nd Infantry Division",
+   "reason": "nessuna fonte di stazionamento al 1/1/1936"
+  },
+  {
+   "unit": "U00308",
+   "name": "3rd Infantry Division",
+   "reason": "nessuna fonte di stazionamento al 1/1/1936"
   }
  ]
 }

@@ -19,6 +19,10 @@
    "units": 1,
    "garrison": 1
   },
+  "P_ALG_ALGER": {
+   "units": 1,
+   "garrison": 1
+  },
   "P_ARG_BUENOS_AIRES": {
    "units": 1,
    "garrison": 1
@@ -443,6 +447,10 @@
    "units": 1,
    "garrison": 1
   },
+  "P_FRA_BAS_RHIN": {
+   "units": 4,
+   "garrison": 3
+  },
   "P_FRA_BOUCHES_DU_RHONE": {
    "units": 1,
    "garrison": 1
@@ -495,7 +503,15 @@
    "units": 1,
    "garrison": 1
   },
+  "P_FRA_NORD": {
+   "units": 1,
+   "garrison": 1
+  },
   "P_FRA_PUY_DE_DOME": {
+   "units": 1,
+   "garrison": 1
+  },
+  "P_FRA_RHONE": {
    "units": 1,
    "garrison": 1
   },
@@ -504,6 +520,10 @@
    "garrison": 1
   },
   "P_FRA_SEINE_MARITIME": {
+   "units": 1,
+   "garrison": 1
+  },
+  "P_FRA_SOMME": {
    "units": 1,
    "garrison": 1
   },
@@ -594,6 +614,18 @@
   "P_ITA_UDINE": {
    "units": 1,
    "garrison": 1
+  },
+  "P_JPN_AICHI_PREFECTURE": {
+   "units": 5,
+   "garrison": 3
+  },
+  "P_JPN_OSAKA_PREFECTURE": {
+   "units": 5,
+   "garrison": 3
+  },
+  "P_JPN_TOKYO": {
+   "units": 5,
+   "garrison": 3
   },
   "P_LBR_MONTSERRADO": {
    "units": 1,
@@ -903,6 +935,22 @@
    "units": 1,
    "garrison": 1
   },
+  "P_USSR_KIEV": {
+   "units": 6,
+   "garrison": 3
+  },
+  "P_USSR_LENINGRAD": {
+   "units": 1,
+   "garrison": 1
+  },
+  "P_USSR_MINSK": {
+   "units": 7,
+   "garrison": 3
+  },
+  "P_USSR_SMOLENSK": {
+   "units": 5,
+   "garrison": 3
+  },
   "P_VEN_AMAZONAS": {
    "units": 1,
    "garrison": 1
@@ -979,6 +1027,10 @@
   },
   "ALB": {
    "units": 2,
+   "garrison": 1
+  },
+  "ALG": {
+   "units": 1,
    "garrison": 1
   },
   "ARG": {
@@ -1078,7 +1130,7 @@
    "garrison": 1
   },
   "FRA": {
-   "units": 17,
+   "units": 24,
    "garrison": 2
   },
   "GBR": {
@@ -1112,6 +1164,10 @@
   "ITA": {
    "units": 4,
    "garrison": 1
+  },
+  "JPN": {
+   "units": 15,
+   "garrison": 2
   },
   "LBR": {
    "units": 1,
@@ -1200,6 +1256,10 @@
   "URY": {
    "units": 2,
    "garrison": 1
+  },
+  "USSR": {
+   "units": 19,
+   "garrison": 2
   },
   "VEN": {
    "units": 4,
