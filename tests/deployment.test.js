@@ -21,17 +21,18 @@ test('dislocazione: valida e allineata al generatore (nessun file stantio)', asy
   for (const e of doc.entries) assert.ok(e.how.length > 10, 'ogni collocazione ha il motivo');
 });
 
-test('1/1/1936: le 32 delle 33 divisioni tedesche attive sono collocate; Regno Unito solo 1ª e 2ª (Aldershot); le altre restano senza luogo, non inventate', () => {
+test('1/1/1936 (29/11/2026): tutte le 33 divisioni tedesche e le 5 britanniche attive sono collocate; la 23ª da fonte secondaria (Potsdam), le 3ª-5ª britanniche da fonti per campo o comando', () => {
   const placed = new Set(doc.entries.map((e) => e.unit));
   const active = units.filter((u) => isActiveAt(u, '1936-01-01'));
   const deuDiv = active.filter((u) => u.nation === 'DEU' && u.echelon === 'division');
   assert.equal(deuDiv.length, 33);
-  // la 23ª non è assegnata a nessun corpo nelle note del file: resta senza luogo (non inventato)
-  assert.deepEqual(deuDiv.filter((u) => !placed.has(u.id)).map((u) => u.name), ['23. Infanterie-Division']);
+  assert.deepEqual(deuDiv.filter((u) => !placed.has(u.id)).map((u) => u.name), []);
+  assert.equal(doc.entries.find((e) => e.name === '23. Infanterie-Division')?.province, 'P_DEU_KURMARK');
   const gbrDiv = active.filter((u) => u.nation === 'GBR' && u.echelon === 'division');
   assert.equal(gbrDiv.length, 5);
-  assert.deepEqual(gbrDiv.filter((u) => placed.has(u.id)).map((u) => u.name).sort(), ['1st Infantry Division', '2nd Infantry Division']);
-  assert.ok(!doc.entries.some((e) => byId.get(e.unit).nation === 'GBR' && !/^[12](st|nd) Infantry/.test(e.name)));
+  assert.deepEqual(gbrDiv.filter((u) => !placed.has(u.id)).map((u) => u.name), []);
+  assert.equal(doc.entries.find((e) => e.name === '3rd Infantry Division')?.province, 'P_GBR_WILTSHIRE');
+  assert.equal(doc.entries.find((e) => e.name === '5th Infantry Division')?.province, 'P_GBR_YORKSHIRE');
   assert.ok(doc.unplaced.some((u) => /Francia orientale/.test(u.reason)), 'stazioni vaghe: non collocate');
 });
 

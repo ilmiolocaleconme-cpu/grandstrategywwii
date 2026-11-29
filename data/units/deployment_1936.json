@@ -1984,6 +1984,13 @@
    "how": "nel luogo del corpo d'armata X. Armeekorps (assegnazione dalla nota del corpo, indicativa)"
   },
   {
+   "unit": "U00078",
+   "name": "23. Infanterie-Division",
+   "province": "P_DEU_KURMARK",
+   "bank": "P_DEU_KURMARK_SP3",
+   "how": "sede di guarnigione \"Potsdam\" (media (fonte secondaria)): Wikipedia EN, infobox \"23rd Infantry Division (Wehrmacht)\": guarnigione Potsdam, Wehrkreis III; non verificata su fonti ufficiali"
+  },
+  {
    "unit": "U00079",
    "name": "24. Infanterie-Division",
    "province": "P_DEU_SACHSEN",
@@ -2416,6 +2423,25 @@
    "how": "Aldershot Command (britishmilitaryhistory.co.uk, Aldershot 1930-1938: 1ª e 2ª divisione ad Aldershot); Aldershot è nell'Hampshire"
   },
   {
+   "unit": "U00225",
+   "name": "3rd Infantry Division",
+   "province": "P_GBR_WILTSHIRE",
+   "how": "sede di guarnigione \"Bulford\" (media (fonte secondaria)): britishmilitaryhistory.co.uk, Southern Command 1930: quartier generale a Bulford (Wiltshire)"
+  },
+  {
+   "unit": "U00226",
+   "name": "4th Infantry Division",
+   "province": "P_GBR_ESSEX",
+   "how": "sede di guarnigione \"Comando Orientale (sede non confermata)\" (bassa): britishmilitaryhistory.co.uk: divisione nel Comando Orientale (Eastern Command); sede precisa non trovata, provincia dell'Essex per il comando"
+  },
+  {
+   "unit": "U00227",
+   "name": "5th Infantry Division",
+   "province": "P_GBR_YORKSHIRE",
+   "bank": "P_GBR_YORKSHIRE_SP2",
+   "how": "sede di guarnigione \"Catterick\" (media (fonte secondaria)): britishmilitaryhistory.co.uk e Wikipedia: Comando Settentrionale, quartier generale a Catterick Camp (North Yorkshire)"
+  },
+  {
    "unit": "U00265",
    "name": "1st Rifle Division",
    "province": "P_USSR_MINSK",
@@ -2520,6 +2546,24 @@
    "name": "9th Rifle Division",
    "province": "P_USSR_MINSK",
    "how": "sede di guarnigione \"Minsk\" (media, CSV: Probabile): CSV garrigioni regionali 1936, Unione Sovietica – Fronte occidentale (Minsk, Smolensk, Kiev)"
+  },
+  {
+   "unit": "U00306",
+   "name": "1st Infantry Division",
+   "province": "P_USA_MASSACHUSETTS",
+   "how": "sede di guarnigione \"Fort Devens\" (bassa): ipotesi: I Corpo d'area (Massachusetts), sede Fort Devens non confermata da fonte per il 1936"
+  },
+  {
+   "unit": "U00307",
+   "name": "2nd Infantry Division",
+   "province": "P_USA_TEXAS",
+   "how": "sede di guarnigione \"Fort Sam Houston\" (media (fonte secondaria)): fonte generale sulle divisioni USA: 2ª divisione concentrata a Fort Sam Houston (Texas); data 1936 non precisata"
+  },
+  {
+   "unit": "U00308",
+   "name": "3rd Infantry Division",
+   "province": "P_USA_WASHINGTON",
+   "how": "sede di guarnigione \"Fort Lewis\" (media (fonte secondaria)): Lewis Army Museum: la 3ª divisione a Fort Lewis (Washington) nel 1938; per il 1936 si estende quella sede"
   }
  ],
  "unplaced": [
@@ -2579,11 +2623,6 @@
    "reason": "comando di forza armata o flotta: nessuna provincia di terra"
   },
   {
-   "unit": "U00078",
-   "name": "23. Infanterie-Division",
-   "reason": "nessuna fonte di stazionamento al 1/1/1936"
-  },
-  {
    "unit": "U00123",
    "name": "Combined Fleet",
    "reason": "comando di forza armata o flotta: nessuna provincia di terra"
@@ -2619,21 +2658,6 @@
    "reason": "comando di forza armata o flotta: nessuna provincia di terra"
   },
   {
-   "unit": "U00225",
-   "name": "3rd Infantry Division",
-   "reason": "nessuna fonte di stazionamento al 1/1/1936"
-  },
-  {
-   "unit": "U00226",
-   "name": "4th Infantry Division",
-   "reason": "nessuna fonte di stazionamento al 1/1/1936"
-  },
-  {
-   "unit": "U00227",
-   "name": "5th Infantry Division",
-   "reason": "nessuna fonte di stazionamento al 1/1/1936"
-  },
-  {
    "unit": "U00263",
    "name": "Black Sea Fleet",
    "reason": "comando di forza armata o flotta: nessuna provincia di terra"
@@ -2647,21 +2671,6 @@
    "unit": "U00305",
    "name": "US Navy",
    "reason": "comando di forza armata o flotta: nessuna provincia di terra"
-  },
-  {
-   "unit": "U00306",
-   "name": "1st Infantry Division",
-   "reason": "nessuna fonte di stazionamento al 1/1/1936"
-  },
-  {
-   "unit": "U00307",
-   "name": "2nd Infantry Division",
-   "reason": "nessuna fonte di stazionamento al 1/1/1936"
-  },
-  {
-   "unit": "U00308",
-   "name": "3rd Infantry Division",
-   "reason": "nessuna fonte di stazionamento al 1/1/1936"
   }
  ]
 }

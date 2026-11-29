@@ -307,6 +307,10 @@
    "units": 3,
    "garrison": 3
   },
+  "P_DEU_KURMARK": {
+   "units": 1,
+   "garrison": 1
+  },
   "P_DEU_MAINFRANKEN": {
    "units": 1,
    "garrison": 1
@@ -527,9 +531,21 @@
    "units": 1,
    "garrison": 1
   },
+  "P_GBR_ESSEX": {
+   "units": 1,
+   "garrison": 1
+  },
   "P_GBR_HAMPSHIRE": {
    "units": 2,
    "garrison": 2
+  },
+  "P_GBR_WILTSHIRE": {
+   "units": 1,
+   "garrison": 1
+  },
+  "P_GBR_YORKSHIRE": {
+   "units": 1,
+   "garrison": 1
   },
   "P_GRC_ANATOLIKI_MAKEDONIA_KAI_THRAKI": {
    "units": 2,
@@ -935,6 +951,18 @@
    "units": 1,
    "garrison": 1
   },
+  "P_USA_MASSACHUSETTS": {
+   "units": 1,
+   "garrison": 1
+  },
+  "P_USA_TEXAS": {
+   "units": 1,
+   "garrison": 1
+  },
+  "P_USA_WASHINGTON": {
+   "units": 1,
+   "garrison": 1
+  },
   "P_USSR_KIEV": {
    "units": 6,
    "garrison": 3
@@ -1094,7 +1122,7 @@
    "garrison": 2
   },
   "DEU": {
-   "units": 32,
+   "units": 33,
    "garrison": 2
   },
   "DNK": {
@@ -1134,7 +1162,7 @@
    "garrison": 2
   },
   "GBR": {
-   "units": 2,
+   "units": 5,
    "garrison": 1
   },
   "GRC": {
@@ -1255,6 +1283,10 @@
   },
   "URY": {
    "units": 2,
+   "garrison": 1
+  },
+  "USA": {
+   "units": 3,
    "garrison": 1
   },
   "USSR": {

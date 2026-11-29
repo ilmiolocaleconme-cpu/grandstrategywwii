@@ -17,6 +17,14 @@ const city = (province, seat) => ({ province, seat });
 
 /** Regole in ordine: la prima che prende un'unità vince. csv: [paese, regione] nel CSV; null = conoscenza generale (affidabilità bassa). */
 export const REGIONAL_RULES = [
+  // divisioni senza stazione e fuori dal CSV: sede da fonte esterna (29/11/2026). src = fonte; reliability = affidabilità dichiarata.
+  { match: (u) => u.nation === 'DEU' && u.name === '23. Infanterie-Division' && noStation(u), cities: [city('P_DEU_KURMARK', 'Potsdam')], reliability: 'media (fonte secondaria)', src: 'Wikipedia EN, infobox "23rd Infantry Division (Wehrmacht)": guarnigione Potsdam, Wehrkreis III; non verificata su fonti ufficiali' },
+  { match: (u) => u.nation === 'GBR' && u.name === '3rd Infantry Division' && noStation(u), cities: [city('P_GBR_WILTSHIRE', 'Bulford')], reliability: 'media (fonte secondaria)', src: 'britishmilitaryhistory.co.uk, Southern Command 1930: quartier generale a Bulford (Wiltshire)' },
+  { match: (u) => u.nation === 'GBR' && u.name === '4th Infantry Division' && noStation(u), cities: [city('P_GBR_ESSEX', 'Comando Orientale (sede non confermata)')], reliability: 'bassa', src: 'britishmilitaryhistory.co.uk: divisione nel Comando Orientale (Eastern Command); sede precisa non trovata, provincia dell\'Essex per il comando' },
+  { match: (u) => u.nation === 'GBR' && u.name === '5th Infantry Division' && noStation(u), cities: [city('P_GBR_YORKSHIRE', 'Catterick')], reliability: 'media (fonte secondaria)', src: 'britishmilitaryhistory.co.uk e Wikipedia: Comando Settentrionale, quartier generale a Catterick Camp (North Yorkshire)' },
+  { match: (u) => u.nation === 'USA' && u.name === '1st Infantry Division' && noStation(u), cities: [city('P_USA_MASSACHUSETTS', 'Fort Devens')], reliability: 'bassa', src: 'ipotesi: I Corpo d\'area (Massachusetts), sede Fort Devens non confermata da fonte per il 1936' },
+  { match: (u) => u.nation === 'USA' && u.name === '2nd Infantry Division' && noStation(u), cities: [city('P_USA_TEXAS', 'Fort Sam Houston')], reliability: 'media (fonte secondaria)', src: 'fonte generale sulle divisioni USA: 2ª divisione concentrata a Fort Sam Houston (Texas); data 1936 non precisata' },
+  { match: (u) => u.nation === 'USA' && u.name === '3rd Infantry Division' && noStation(u), cities: [city('P_USA_WASHINGTON', 'Fort Lewis')], reliability: 'media (fonte secondaria)', src: 'Lewis Army Museum: la 3ª divisione a Fort Lewis (Washington) nel 1938; per il 1936 si estende quella sede' },
   // stazioni del catalogo non riconosciute
   { match: byStation('Rhône / Lyon'), cities: [city('P_FRA_RHONE', 'Lione')], csv: ['Francia', 'Sud-est'] },
   { match: byStation('Algeri / Algeria'), cities: [city('P_ALG_ALGER', 'Algeri')], csv: ['Francia', 'Nord Africa'] },
@@ -61,7 +69,9 @@ export function regionalGarrisons({ units, cities, provinces, csvText, date = RE
       const c = rule.cities[i % rule.cities.length];
       if (!mothers.has(c.province)) throw new Error(`garrigioni: provincia ${c.province} (${c.seat}) non è nel catalogo`);
       claimed.add(u.id);
-      if (rule.csv) {
+      if (rule.src) {
+        out.push({ unit: u.id, seat: c.seat, province: c.province, reliability: rule.reliability, source: rule.src });
+      } else if (rule.csv) {
         const r = csvRow(...rule.csv);
         out.push({ unit: u.id, seat: c.seat, province: c.province, reliability: `media, CSV: ${r.certainty}`, source: `CSV garrigioni regionali 1936, ${rule.csv[0]} – ${rule.csv[1]} (${r.garrison_location})` });
       } else {
