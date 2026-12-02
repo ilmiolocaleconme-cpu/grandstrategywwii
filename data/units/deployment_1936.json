@@ -1707,6 +1707,12 @@
    "how": "sede di guarnigione \"Novosibirsk\" (bassa): conoscenza generale, sede del distretto siberiano (Novosibirsk), non nel CSV"
   },
   {
+   "unit": "S36-USSR-011",
+   "name": "Distretto militare transbaikalico",
+   "province": "P_USSR_CHITA",
+   "how": "sede di guarnigione \"Čita\" (media (conoscenza generale)): sede del distretto transbaikalico a Čita; coerente con la caserma USSR-VO-11 nel file delle caserme (data/military/barracks.json)"
+  },
+  {
    "unit": "S36-USSR-012",
    "name": "Armata speciale del Distretto dell'Estremo Oriente",
    "province": "P_USSR_KHABAROVSK",
@@ -2571,11 +2577,6 @@
    "unit": "S36-FRA-020",
    "name": "5e Division de cavalerie",
    "reason": "stazione \"Francia orientale\" non riconducibile a una provincia"
-  },
-  {
-   "unit": "S36-USSR-011",
-   "name": "Distretto militare transbaikalico",
-   "reason": "stazione \"transbaikalico\" non riconducibile a una provincia"
   },
   {
    "unit": "U00018",

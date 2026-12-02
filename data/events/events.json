@@ -35,6 +35,35 @@
           "qty": 3800
         }
       ]
+    },
+    {
+      "id": "EV-DEU-RENANIA-1936",
+      "date": "1936-03-07",
+      "title_it": "Rioccupazione della Renania",
+      "description_it": "Il 7 marzo 1936 la Wehrmacht rientra in Renania. Il giocatore può accettare un teatro difensivo sul Reno con tre divisioni del VI Corpo (6., 16., 26. Infanterie-Division), dalla dislocazione del 1936. Le divisioni sono una scelta di Claude da approvare: la storia impiegò pochi battaglioni, non divisioni. Data storica certa; forze e province dell'offerta: ipotesi.",
+      "effects": [
+        {
+          "kind": "offer_theaters",
+          "nation": "DEU",
+          "offers": [
+            {
+              "id": "T-DEU-RENANIA-1936",
+              "kind": "defend",
+              "name": "Difesa del Reno (1936)",
+              "provinces": [
+                "P_DEU_KOELN_AACHEN",
+                "P_DEU_KOBLENZ_TRIER",
+                "P_DEU_SAARPFALZ"
+              ],
+              "units": [
+                "U00092",
+                "U00069",
+                "U00081"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

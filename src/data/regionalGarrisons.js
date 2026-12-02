@@ -17,6 +17,8 @@ const city = (province, seat) => ({ province, seat });
 
 /** Regole in ordine: la prima che prende un'unità vince. csv: [paese, regione] nel CSV; null = conoscenza generale (affidabilità bassa). */
 export const REGIONAL_RULES = [
+  // distretto transbaikalico (02/12/2026): la provincia di Čita esiste già nel catalogo (P_USSR_CHITA), come sede coerente con la caserma VO-11
+  { match: byStation('transbaikalico'), cities: [city('P_USSR_CHITA', 'Čita')], reliability: 'media (conoscenza generale)', src: 'sede del distretto transbaikalico a Čita; coerente con la caserma USSR-VO-11 nel file delle caserme (data/military/barracks.json)' },
   // divisioni senza stazione e fuori dal CSV: sede da fonte esterna (29/11/2026). src = fonte; reliability = affidabilità dichiarata.
   { match: (u) => u.nation === 'DEU' && u.name === '23. Infanterie-Division' && noStation(u), cities: [city('P_DEU_KURMARK', 'Potsdam')], reliability: 'media (fonte secondaria)', src: 'Wikipedia EN, infobox "23rd Infantry Division (Wehrmacht)": guarnigione Potsdam, Wehrkreis III; non verificata su fonti ufficiali' },
   { match: (u) => u.nation === 'GBR' && u.name === '3rd Infantry Division' && noStation(u), cities: [city('P_GBR_WILTSHIRE', 'Bulford')], reliability: 'media (fonte secondaria)', src: 'britishmilitaryhistory.co.uk, Southern Command 1930: quartier generale a Bulford (Wiltshire)' },

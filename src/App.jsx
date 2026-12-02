@@ -38,7 +38,7 @@ const ALL_MODULES = MODULE_DOCS.flatMap((d) => d.modules);
 const MODULE_PRESETS = MODULE_DOCS.flatMap((d) => [...(d.presets ?? []).map((p) => ({ ...p, nation: p.id.split('-')[1] })), ...(d.compositions ?? []).map((c) => ({ id: c.templateId, nation: c.templateId.split('-')[1], name: c.name ?? `${c.formation.split(':')[0].split(' (')[0]} (${c.activeFrom.slice(0, 4)})`, category: c.category, modules: c.modules }))]) // 20/11/2026: nome nella lingua della nazione e categoria dichiarata dei template storici
   .map((p) => { const t = sumComposition(ALL_MODULES, p.modules); return { ...p, category: p.category ?? designCategory(p.modules, ALL_MODULES), men: t.men, horses: t.horses }; });
 import eventsFile from '../data/events/events.json';
-import { createEventsSystem } from './game/eventsState.js';
+import { createEventsSystem, acceptTheaterOffer, declineTheaterOffer } from './game/eventsState.js';
 import { createTradeSystem, openTradeContract, cancelTradeContract } from './game/tradeState.js';
 import { TradePanel } from './ui/TradePanel.jsx';
 import { tradeGoods, tradeRows, previewTrade, describeTradeFailure } from './ui/tradeView.js';
@@ -964,6 +964,8 @@ export default function App() {
     setTheater({ draft: { kind: 'attack', provinces: [], units: ids }, notice: ids.length ? null : 'Nessuna di queste unità può combattere (serve una divisione con dotazione).' });
     setArmySel(null);
   };
+  const acceptOffer = (id) => { try { const r = acceptTheaterOffer(game, id, theaterCtx); setGame(r.state); setTheater((t) => ({ ...t, notice: `Teatro storico ${r.id} dato: le unità si mettono in marcia.` })); } catch (e) { setTheater((t) => ({ ...t, notice: e.message })); } };
+  const declineOffer = (id) => { try { setGame((g) => declineTheaterOffer(g, id)); } catch (e) { setTheater((t) => ({ ...t, notice: e.message })); } };
   const confirmAssign = () => {
     try {
       const d = theater.draft;
@@ -1247,7 +1249,7 @@ export default function App() {
             }} />
         ) : null}
         {theater && game ? (
-          <TheaterPanel alerts={alerts} onForce={(id, f) => { try { setGame((g) => playerForceAttack(g, id, f)); } catch (e) { setTheater((t) => ({ ...t, notice: e.message })); } }} draft={theater.draft} unitCount={theater.draft?.units.length ?? 0} cards={theaterCards} enemies={enemiesOf(game.war, game.player).map((n) => NATION_NAMES[n] ?? n)}
+          <TheaterPanel alerts={alerts} offers={(game?.events?.offers ?? []).filter((o) => o.nation === game.player)} onAcceptOffer={acceptOffer} onDeclineOffer={declineOffer} onForce={(id, f) => { try { setGame((g) => playerForceAttack(g, id, f)); } catch (e) { setTheater((t) => ({ ...t, notice: e.message })); } }} draft={theater.draft} unitCount={theater.draft?.units.length ?? 0} cards={theaterCards} enemies={enemiesOf(game.war, game.player).map((n) => NATION_NAMES[n] ?? n)}
             candidates={[...NATIONS_WITH_UNITS].filter((n) => n !== game.player && !enemiesOf(game.war, game.player).includes(n)).map((n) => ({ id: n, name: NATION_NAMES[n] ?? n })).sort((a, b) => a.name.localeCompare(b.name, 'it'))}
             log={(game.combat?.log ?? []).slice(-8).reverse()} nameOf={(p) => moveNet?.name(p) ?? p} notice={theater.notice}
             onKind={(kind) => setTheater((t) => ({ ...t, notice: null, draft: { ...t.draft, kind, provinces: [] } }))}
