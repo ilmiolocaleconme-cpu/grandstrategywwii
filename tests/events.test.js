@@ -28,14 +28,13 @@ test('file degli eventi valido; errori riconosciuti', () => {
 
 test('evento del 1/10/1937: le quattro divisioni diventano motorizzate, 3.800 autocarri alla scorta; una sola volta', () => {
   const sys = createEventsSystem({ events });
-  // 02/12/2026: l'evento della Renania (marzo 1936) è il primo della lista: qui è già eseguito, così il test riguarda solo l'evento del 1937
-  const s0 = { date: '1937-09-30', nations: { DEU: { stocks: { steel: 1 } } }, events: { schema: 'events-v1', done: ['EV-DEU-RENANIA-1936'], log: [] } };
+  const s0 = { date: '1937-09-30', nations: { DEU: { stocks: { steel: 1 } } } };
   assert.equal(sys(s0), s0, 'prima della data nulla cambia');
   const s1 = sys({ ...s0, date: '1937-10-01' });
   for (const id of FOUR) { assert.equal(byId.get(id).category, 'infantry'); assert.equal(unitOf(s1, id, byId).category, 'motorized'); }
   assert.equal(unitOf(s1, 'U00001', byId), byId.get('U00001'), 'le altre unità restano quelle del catalogo');
   assert.equal(s1.nations.DEU.stocks['equipment.VEH-DEU-TRUCK'], 3800);
-  assert.deepEqual(s1.events.done, ['EV-DEU-RENANIA-1936', 'EV-DEU-MOT-1937']);
+  assert.deepEqual(s1.events.done, ['EV-DEU-MOT-1937']);
   const s2 = sys({ ...s1, date: '1937-10-02' });
   assert.equal(s2.events, s1.events, 'non si ripete');
   assert.equal(s2.nations.DEU.stocks['equipment.VEH-DEU-TRUCK'], 3800, 'gli autocarri non si consegnano due volte');
@@ -74,36 +73,4 @@ test('cambio di categoria: applyUnitChange non modifica il catalogo', () => {
   assert.equal(byId.get('U00073').category, 'infantry');
   assert.equal(unitOf(s, 'U00073', byId).category, 'motorized');
   assert.equal(applyEvent({ date: '1937-10-01', nations: {} }, { id: 'EV-X', effects: [{ kind: 'grant_stock', nation: 'ITA', item: 'x', qty: 5 }] }).nations.ITA, undefined, 'nazione assente: nessun effetto');
-});
-
-// Offerte di teatro storico (02/12/2026): l'evento le registra, il giocatore le accetta o le rifiuta. Il teatro si crea solo con playerAssign.
-import { acceptTheaterOffer, declineTheaterOffer } from '../src/game/eventsState.js';
-import { readFileSync as readJson } from 'node:fs';
-
-test('offerta di teatro: registrata dall\'evento, rifiutabile, accettabile solo dalla nazione giusta', () => {
-  const sys = createEventsSystem({ events });
-  const s = sys({ date: '1936-03-07', player: 'DEU', nations: { DEU: { stocks: {} } } });
-  const offers = s.events.offers;
-  assert.equal(offers.length, 1);
-  assert.equal(offers[0].id, 'T-DEU-RENANIA-1936');
-  assert.equal(offers[0].kind, 'defend');
-  assert.deepEqual(validateEventsState(s.events), []);
-  const d = declineTheaterOffer(s, 'T-DEU-RENANIA-1936');
-  assert.deepEqual(d.events.offers, []);
-  assert.deepEqual(d.events.done, ['EV-DEU-RENANIA-1936'], 'rifiutare non annulla l\'evento');
-  assert.throws(() => declineTheaterOffer(s, 'T-X'), /offerta inesistente/);
-  assert.throws(() => acceptTheaterOffer({ ...s, player: 'ITA' }, 'T-DEU-RENANIA-1936', {}), /offerta inesistente/, 'un\'altra nazione non la vede');
-});
-
-test('dati dell\'offerta: province e unità esistenti, tutte tedesche', () => {
-  const provs = new Set(JSON.parse(readJson(new URL('../data/provinces/DEU.json', import.meta.url), 'utf8')).features.flatMap((f) => [f.properties.id, f.properties.parentProvince].filter(Boolean)));
-  const ev = events.events.find((e) => e.id === 'EV-DEU-RENANIA-1936');
-  const o = ev.effects[0].offers[0];
-  for (const p of o.provinces) assert.ok(provs.has(p), p);
-  for (const uid of o.units) assert.equal(byId.get(uid).nation, 'DEU', uid);
-});
-
-test('dopo la data, un teatro di offerta non esiste finché il giocatore non lo accetta (nessun incarico creato in automatico)', () => {
-  const s = createEventsSystem({ events })({ date: '1936-03-07', player: 'DEU', nations: { DEU: { stocks: {} } } });
-  assert.equal(s.theaters, undefined);
 });

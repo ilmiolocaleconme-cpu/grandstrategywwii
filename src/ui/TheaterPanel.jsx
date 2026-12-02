@@ -1,7 +1,7 @@
 // Pannello Teatro: dai un incarico (attacco o difesa), scegli le province toccandole sulla mappa e conferma. Sotto: incarichi attivi, guerra e ultime battaglie.
 import { useState } from 'react';
 
-export default function TheaterPanel({ draft, unitCount, cards, alerts, onForce, enemies, candidates, log, nameOf, notice, onKind, onRemove, onConfirm, onCancelDraft, onCancelAssignment, onDeclareWar, onClose, offers = [], onAcceptOffer, onDeclineOffer }) {
+export default function TheaterPanel({ draft, unitCount, cards, alerts, onForce, enemies, candidates, log, nameOf, notice, onKind, onRemove, onConfirm, onCancelDraft, onCancelAssignment, onDeclareWar, onClose }) {
   const [target, setTarget] = useState('');
   return (
     <aside className="panel army-panel th-panel" aria-label="Teatro">
@@ -10,7 +10,6 @@ export default function TheaterPanel({ draft, unitCount, cards, alerts, onForce,
         <button type="button" className="close" aria-label="Chiudi" onClick={onClose}>×</button>
       </header>
       {notice ? <p className="ap-notice" role="status">{notice}</p> : null}
-      {offers.length && !draft ? (<section className="th-offers" aria-label="Offerte storiche"><strong>Offerte storiche</strong>{offers.map((o) => (<div key={o.id} className="th-offer"><p>{o.name}: {o.kind === 'defend' ? 'difesa' : 'attacco'} su {o.provinces.map((p) => nameOf(p)).join(', ')} con {o.units.length} unità (ipotesi)</p><button type="button" onClick={() => onAcceptOffer(o.id)}>Accetta</button> <button type="button" onClick={() => onDeclineOffer(o.id)}>Rifiuta</button></div>))}</section>) : null}
       {draft ? (
         <section className="th-draft">
           <div className="th-seg" role="group" aria-label="Tipo di incarico">
