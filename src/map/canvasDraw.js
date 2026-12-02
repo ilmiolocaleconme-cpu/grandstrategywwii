@@ -500,7 +500,7 @@ export function renderBase(ctx, p) {
 
 /** Sovrapposizione: contorno della provincia selezionata e nomi, con la vista corrente (si ridisegna a ogni fotogramma del gesto). */
 export function drawOverlay(ctx, p) {
-  const { model, lod, view, vb, lay, dpr, selectedId, labels, copies, layer, provinceResources, provinceUnits, commandLinks, unitHits, provincePorts, portYards, portHits, seas, selectedSeaId, marks, provinceBuildings } = p;
+  const { model, lod, view, vb, lay, dpr, selectedId, labels, copies, layer, provinceResources, provinceUnits, commandLinks, unitHits, provincePorts, portYards, portHits, seas, selectedSeaId, marks, provinceBuildings, unitScale = 1 } = p;
   const a = affineOf(view, vb, lay);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
@@ -560,7 +560,7 @@ export function drawOverlay(ctx, p) {
   if (unitHits) unitHits.length = 0;
   if (provinceUnits) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawProvinceUnits(ctx, { items: model.items, byProvince: provinceUnits, a, dpr, copies, boxes: cityBoxes, model, hits: unitHits, farIds: commandLinks?.farIds, threads: commandLinks?.threads });
+    drawProvinceUnits(ctx, { items: model.items, byProvince: provinceUnits, a, dpr, copies, boxes: cityBoxes, model, hits: unitHits, farIds: commandLinks?.farIds, threads: commandLinks?.threads, scale: unitScale });
   }
   // opzione Edifici: impianti, miniere, caserme, ospedali, centrali e lavori in corso, sotto il punto della provincia (dopo le unità, che hanno la precedenza)
   if (provinceBuildings) {

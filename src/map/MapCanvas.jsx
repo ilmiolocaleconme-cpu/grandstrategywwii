@@ -8,7 +8,7 @@ import { buildBorders, buildCanvasModel, buildCanvasWater, createBorderLodJob, c
 import { affineOf, layoutOf, lodLevelForScale, screenToUnit, screenToView } from './canvasView.js';
 import { MAX_LEVEL, TILE_BLEED, TILE_CSS, TileStore, ancestorOf, childrenOf, columns, levelFor, levelScale, tileKey, tileOrigin, tileRect, visibleTiles } from './tiles.js';
 import { COLORS, drawOverlay, renderBaseSteps } from './canvasDraw.js';
-import { hitAt } from './unitIcons.js';
+import { hitAt, UNIT_SIZES, unitScaleOf } from './unitIcons.js';
 import { resolveResourceAnchors, resolveResourceFills } from '../data/provinceResources.js';
 import { resolveBuildingAnchors } from '../rules/mapBuildings.js';
 import { buildLinksModel } from './transportView.js';
@@ -39,7 +39,7 @@ const EMPTY_WATER = { lines: [], lakes: [] };
 // la vista può cambiare quanto vuole in orizzontale durante il gesto (il giro del mondo si normalizza a gesto fermo); in verticale restano i poli
 const clampY = (v) => ({ k: v.k, x: v.x, y: wrapView(v, VB).y });
 
-export default function MapCanvas({ selectedUnits, radial, land, provinces, rivers, riversGeo, lakes, nationNames, nationControl, selectedId, onSelect, layer, onLayerChange, showRivers, onToggleRivers, seas, showSeas, onToggleSeas, selectedSeaId, onSelectSea, labelData, transport, showTransport, onToggleTransport, showPorts, onTogglePorts, showYards, onToggleYards, showBuildings, onToggleBuildings, provinceBuildings, toolsHost, provinceResources, provinceUnits, commandLinks, onSelectUnits, provincePorts, portYards, onSelectPort, marks, focus, dataReady, readyKey, onReady, relief = null }) {
+export default function MapCanvas({ selectedUnits, radial, land, provinces, rivers, riversGeo, lakes, nationNames, nationControl, selectedId, onSelect, layer, onLayerChange, showRivers, onToggleRivers, seas, showSeas, onToggleSeas, selectedSeaId, onSelectSea, labelData, transport, showTransport, onToggleTransport, showPorts, onTogglePorts, showYards, onToggleYards, showBuildings, onToggleBuildings, provinceBuildings, unitSize = 'medium', onUnitSize = null, toolsHost, provinceResources, provinceUnits, commandLinks, onSelectUnits, provincePorts, portYards, onSelectPort, marks, focus, dataReady, readyKey, onReady, relief = null }) {
   const model = useMemo(() => buildCanvasModel(provinces), [provinces]);
   // `land` (terra di base, data/land_base.json) arriva dall'App, precaricata all'apertura con gli altri dati: caricarla qui,
   // dopo il montaggio, faceva disegnare la mappa due volte (prima senza terra, poi con) e si vedeva uno sfarfallio.
@@ -67,7 +67,7 @@ export default function MapCanvas({ selectedUnits, radial, land, provinces, rive
   const st = useRef({ view: IDENTITY, tiles: new TileStore(TILE_LIMIT), gen: 0, job: null, pumpTimer: 0, tileDev: TILE_CSS, labels: [], lod: { levels: [] }, borders: null, dpr: 1, size: { w: 0, h: 0 }, raf: 0, idleTimer: 0, scratch: null, labelTimer: 0, unitHits: [], portHits: [], labelsContinue: false, pointers: new Map(), gesture: null, moved: false });
   // ultimi valori delle proprietà (letti dalle funzioni di disegno senza ricrearle)
   const props = useRef({});
-  props.current = { selectedUnits, dataReady, onReady, land, model, water, reliefModel, layer, nationControl, selectedId, showRivers, onSelect, seaData, showSeas, selectedSeaId, onSelectSea, labelData, transportModel, provinceResources: anchoredResources, provinceUnits: anchoredUnits, provinceBuildings: anchoredBuildings, commandLinks, onSelectUnits, provincePorts, portYards, onSelectPort, resourceFills, marks };
+  props.current = { selectedUnits, dataReady, onReady, land, model, water, reliefModel, layer, nationControl, selectedId, showRivers, onSelect, seaData, showSeas, selectedSeaId, onSelectSea, labelData, transportModel, provinceResources: anchoredResources, provinceUnits: anchoredUnits, provinceBuildings: anchoredBuildings, unitScale: unitScaleOf(unitSize), commandLinks, onSelectUnits, provincePorts, portYards, onSelectPort, resourceFills, marks };
 
   const lay = () => layoutOf(VB, st.current.size.w, st.current.size.h);
   // zoom minimo: tutto il mondo e non più (niente copie affiancate della mappa)
@@ -225,7 +225,7 @@ export default function MapCanvas({ selectedUnits, radial, land, provinces, rive
     const p = props.current;
     const l = lay();
     const copies = visibleCopies(s.view, VB, p.model.bounds);
-    drawOverlay(o.getContext('2d'), { model: p.model, lod: s.lod, view: s.view, vb: VB, lay: l, dpr: s.dpr, selectedId: p.selectedId, seas: p.showSeas ? p.seaData : null, selectedSeaId: p.selectedSeaId, labels: s.labels, copies, layer: p.layer, provinceResources: p.provinceResources, provinceUnits: p.provinceUnits, commandLinks: p.commandLinks, unitHits: s.unitHits, provincePorts: p.provincePorts, portYards: p.portYards, portHits: s.portHits, marks: p.marks, provinceBuildings: p.provinceBuildings });
+    drawOverlay(o.getContext('2d'), { model: p.model, lod: s.lod, view: s.view, vb: VB, lay: l, dpr: s.dpr, selectedId: p.selectedId, seas: p.showSeas ? p.seaData : null, selectedSeaId: p.selectedSeaId, labels: s.labels, copies, layer: p.layer, provinceResources: p.provinceResources, provinceUnits: p.provinceUnits, commandLinks: p.commandLinks, unitHits: s.unitHits, provincePorts: p.provincePorts, portYards: p.portYards, portHits: s.portHits, marks: p.marks, provinceBuildings: p.provinceBuildings, unitScale: p.unitScale });
     placeRadial();
   };
 
@@ -494,7 +494,7 @@ export default function MapCanvas({ selectedUnits, radial, land, provinces, rive
     }
   }, [size, model, water, layer, showRivers, seaData, showSeas, transportModel, resourceFills, land, reliefModel]);
   // la selezione della provincia cambia solo la sovrapposizione
-  useEffect(() => { paintOverlay(); }, [selectedUnits, selectedId, selectedSeaId, seaData, showSeas, layer, anchoredResources, anchoredUnits, anchoredBuildings, commandLinks, marks, provincePorts, portYards]);
+  useEffect(() => { paintOverlay(); }, [selectedUnits, selectedId, selectedSeaId, seaData, showSeas, layer, anchoredResources, anchoredUnits, anchoredBuildings, commandLinks, marks, provincePorts, portYards, unitSize]);
 
   // nomi: solo quelli che stanno nella provincia e non si sovrappongono; compaiono a gesto fermo
   useEffect(() => {
@@ -692,6 +692,11 @@ export default function MapCanvas({ selectedUnits, radial, land, provinces, rive
                 {onToggleBuildings ? <PopItem checked={Boolean(showBuildings)} onClick={onToggleBuildings}>Edifici e cantieri</PopItem> : null}
                 <PopItem checked={Boolean(showSeas)} onClick={onToggleSeas}>Zone marittime</PopItem>
               </PopSection>
+              {onUnitSize ? (
+                <PopSection title="Segnalini">
+                  {UNIT_SIZES.map((o) => <PopItem key={o.id} checked={unitSize === o.id} onClick={() => { onUnitSize(o.id); close(); }}>{o.label}</PopItem>)}
+                </PopSection>
+              ) : null}
               <PopSection title="Vista">
                 <div className="pop-row">
                   <PopItem onClick={() => zoomButton(1.6)}>Ingrandisci</PopItem>

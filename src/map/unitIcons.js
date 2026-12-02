@@ -10,6 +10,14 @@ export const COUNTER_H = 26;
 const GAP = 3;
 const MAX_COUNTERS = 2; // oltre, un «+N»
 
+// Dimensione dei segnalini scelta dal giocatore (Menu → Livelli → Segnalini). Scala il disegno, l'area toccabile e i fili insieme.
+export const UNIT_SIZES = [
+  { id: 'small', label: 'Piccoli', k: 0.75 },
+  { id: 'medium', label: 'Medi', k: 1 },
+  { id: 'large', label: 'Grandi', k: 1.35 },
+];
+export const unitScaleOf = (id) => UNIT_SIZES.find((o) => o.id === id)?.k ?? 1;
+
 /** Segnalino toccato in (x, y) pixel CSS, oppure null. I più recenti (sopra) vincono. */
 export function hitAt(hits, x, y) {
   for (let i = (hits?.length ?? 0) - 1; i >= 0; i -= 1) {
@@ -97,12 +105,12 @@ export const THREAD_STYLE = {
 };
 
 /** Fili di comando. `threads` da commandThreads(); `points` = segnalini disegnati e ancoraggi dei non disegnati (vedi nearestPair). */
-function drawThreads(ctx, threads, points) {
+function drawThreads(ctx, threads, points, scale = 1) {
   ctx.save();
   ctx.lineCap = 'round';
   for (const t of threads) {
     const pair = nearestPair(points, t.fromProv, t.toProv, t.nation);
-    const e = pair && threadEnds(pair.a, pair.b);
+    const e = pair && threadEnds(pair.a, pair.b, { hw: (COUNTER_W * scale) / 2 + 3, hh: (COUNTER_H * scale) / 2 + 3 });
     if (!e) continue; // provincia senza unità della nazione, o riquadri a contatto: nessun filo inventato
     const st = THREAD_STYLE[t.level] ?? THREAD_STYLE.corps;
     for (const [w, color] of [[st.width + 2.5, 'rgba(20,20,20,0.75)'], [st.width, '#f2e6b8']]) { // alone scuro sotto: leggibile su ogni colore di provincia
@@ -133,7 +141,16 @@ function drawSymbol(ctx, category, x0, y0, w, h) {
   // 'command': riquadro vuoto (solo grado)
 }
 
-function drawCounter(ctx, spec, x, y) {
+/** Segnalino centrato in (x, y), scalato con `scale`: il disegno resta quello di sempre, cambia solo la trasformazione. */
+function drawCounter(ctx, spec, x, y, scale = 1) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  drawCounterAt(ctx, spec, 0, 0);
+  ctx.restore();
+}
+
+function drawCounterAt(ctx, spec, x, y) {
   const w = COUNTER_W;
   const h = COUNTER_H;
   const x0 = x - w / 2;
@@ -186,7 +203,7 @@ function drawCounter(ctx, spec, x, y) {
  * Disegna i segnalini sulle province visibili. `byProvince`: { idElemento: [gruppi] } (già ancorato a una sotto-provincia).
  * Un riquadro che toccherebbe uno già disegnato si salta; priorità alle province più grandi. ctx: (dpr, 0, 0, dpr, 0, 0).
  */
-export function drawProvinceUnits(ctx, { items, byProvince, a, dpr, copies, boxes, model, hits, farIds, threads }) {
+export function drawProvinceUnits(ctx, { items, byProvince, a, dpr, copies, boxes, model, hits, farIds, threads, scale = 1 }) {
   if (!byProvince) return;
   const W = ctx.canvas.width / dpr;
   const H = ctx.canvas.height / dpr;
@@ -201,36 +218,37 @@ export function drawProvinceUnits(ctx, { items, byProvince, a, dpr, copies, boxe
     const pt = model ? anchorOf(model, it) : { x: it.bbox.x + it.bbox.w / 2, y: it.bbox.y + it.bbox.h / 2 };
     const { shown, extra } = countersFor(groups, farIds);
     const n = shown.length + (extra > 0 ? 1 : 0);
-    const w = n * COUNTER_W + (n - 1) * GAP;
+    const cw = COUNTER_W * scale; const ch = COUNTER_H * scale; const gap = GAP * scale; // misure del segnalino alla scala scelta
+    const w = n * cw + (n - 1) * gap;
     for (const off of copies) {
       const px = a.sx * (pt.x + off) + a.tx;
       const py = a.sx * pt.y + a.ty;
       const skip = () => { if (threads?.length) for (const g of groups) hidden.push({ province: it.props.id, nation: g.nation, cx: px, cy: py, hidden: true }); };
-      if (px < -w || py < -COUNTER_H || px > W + w || py > H + COUNTER_H) { skip(); continue; }
-      const box = [px - w / 2, py - COUNTER_H / 2, px + w / 2, py + COUNTER_H / 2];
+      if (px < -w || py < -ch || px > W + w || py > H + ch) { skip(); continue; }
+      const box = [px - w / 2, py - ch / 2, px + w / 2, py + ch / 2];
       if (boxes.some((o) => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) { skip(); continue; }
       boxes.push(box);
       shown.forEach((spec, i) => {
-        const cx = box[0] + COUNTER_W / 2 + i * (COUNTER_W + GAP);
-        drawCounter(ctx, spec, cx, py);
+        const cx = box[0] + cw / 2 + i * (cw + gap);
+        drawCounter(ctx, spec, cx, py, scale);
         // area toccabile del segnalino (pixel CSS), con il POSTO (sponda, provincia o zona di città) e la nazione: lo legge il tocco della mappa
-        hits?.push({ x0: cx - COUNTER_W / 2 - 2, y0: py - COUNTER_H / 2 - 10, x1: cx + COUNTER_W / 2 + 2, y1: py + COUNTER_H / 2 + 2, province: it.props.id, nation: spec.nation, cx, cy: py });
+        hits?.push({ x0: cx - cw / 2 - 2, y0: py - ch / 2 - 10, x1: cx + cw / 2 + 2, y1: py + ch / 2 + 2, province: it.props.id, nation: spec.nation, cx, cy: py });
       });
       if (extra > 0) {
         ctx.save();
-        ctx.font = 'bold 12px sans-serif';
+        ctx.font = `bold ${Math.round(12 * scale)}px sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.lineJoin = 'round';
         ctx.lineWidth = 3.5;
         ctx.strokeStyle = '#fff';
         ctx.fillStyle = '#111';
-        const x = box[0] + COUNTER_W / 2 + shown.length * (COUNTER_W + GAP);
+        const x = box[0] + cw / 2 + shown.length * (cw + gap);
         ctx.strokeText(`+${extra}`, x, py);
         ctx.fillText(`+${extra}`, x, py);
         ctx.restore();
       }
     }
   }
-  if (threads?.length) drawThreads(ctx, threads, [...(hits ?? []), ...hidden]); // fili di comando: dopo i segnalini; accorciati ai bordi dei riquadri disegnati
+  if (threads?.length) drawThreads(ctx, threads, [...(hits ?? []), ...hidden], scale); // fili di comando: dopo i segnalini; accorciati ai bordi dei riquadri disegnati
 }
