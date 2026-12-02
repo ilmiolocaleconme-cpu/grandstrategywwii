@@ -34,12 +34,21 @@ const fmt = (v) => (v === null || v === undefined ? '—' : Math.round(v).toLoca
 
 /** Indicatori di decisione sempre visibili sulla mappa, sotto la barra: cassa, uomini liberi, prontezza, divisioni, allarmi.
  * `stats` è il riepilogo già calcolato dal motore (rules/commandSummary.js): nessuna formula qui. Gli allarmi aprono il Teatro. */
-export function GameStats({ stats, onAlerts }) {
+export function GameStats({ stats, econ = null, onAlerts }) {
   if (!stats) return null;
   const { ecv, men, readiness, divisions, alerts } = stats;
+  // Le scorte nel motore compaiono solo se positive: una risorsa assente NON è zero, è «non registrata» → «—».
+  const tons = (id) => { const s = econ?.stocks?.find((x) => x.id === id); return s ? `${fmt(s.tons)} t` : '—'; };
+  const pieces = econ?.equipmentStocks ? econ.equipmentStocks.reduce((t, e) => t + e.pieces, 0) : null;
+  const surplus = econ?.power?.surplus ?? null;
   return (
     <div className="gb-stats" role="region" aria-label="Situazione della nazione">
       <span className="gs"><small>Cassa</small><b>{fmt(ecv)} ECV</b></span>
+      <span className={`gs${surplus !== null && surplus < 0 ? ' warn' : ''}`} title="Energia: produzione meno consumo"><small>Energia</small><b>{surplus === null ? '—' : `${surplus > 0 ? '+' : ''}${fmt(surplus)} MW`}</b></span>
+      <span className="gs" title="Acciaio in magazzino"><small>Acciaio</small><b>{tons('steel')}</b></span>
+      <span className="gs" title="Minerale di ferro in magazzino"><small>Minerale ferro</small><b>{tons('iron_ore')}</b></span>
+      <span className="gs" title="Petrolio in magazzino"><small>Petrolio</small><b>{tons('oil')}</b></span>
+      <span className="gs" title="Pezzi di equipaggiamento pronti"><small>Prodotti finiti</small><b>{pieces === null ? '—' : fmt(pieces)}</b></span>
       <span className="gs"><small>Uomini liberi</small><b>{fmt(men)}</b></span>
       <span className="gs"><small>Prontezza</small><b>{readiness === null ? '—' : `${readiness}%`}</b></span>
       <span className="gs"><small>Divisioni</small><b>{divisions}</b></span>

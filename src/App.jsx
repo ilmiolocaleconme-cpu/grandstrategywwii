@@ -1092,6 +1092,8 @@ export default function App() {
     setApplyUpdate(() => update);
   }, []);
 
+  // Riepilogo economico della nazione del giocatore: una sola fonte per il pannello Economia e per gli indicatori sotto la barra
+  const economyView = useMemo(() => (game ? economySummary(game, game.player, { build: GAME_BUILD, catalog: GAME_CATALOG, workersShare: populationData.workersShare.value, resourceLabel: BUILD_CTX.resourceLabel, provinceName, infra: infraConfig, hospitalKinds: hospitalCare.kinds, portLevels: portLevelsFile, slipwayLevels: slipwayLevelsFile, equipmentName: (id) => EQUIPMENT_NAMES.get(id) ?? null }) : null), [game, provinceName]);
   // Una sola barra: livelli e zoom (portale della mappa), data e tempo (solo sulla mappa con una partita) e Partita.
   // Mappa, legenda e stato non hanno più un pulsante: da Partita si torna alla mappa e si aprono Info e Stato.
   const tabs = (
@@ -1117,7 +1119,7 @@ export default function App() {
         ) : <button type="button" className={tab === 'game' ? 'on' : ''} aria-pressed={tab === 'game'} onClick={() => setTab('game')}>Partita</button>}
         <FullscreenButton />
       </nav>
-      {game && tab === 'map' ? <GameStats stats={commandSummaryData} onAlerts={() => { setOrderTo(null); setTheater((t) => t ?? { draft: null, notice: null }); setCommand(null); setEditor(null); }} /> : null}
+      {game && tab === 'map' ? <GameStats stats={commandSummaryData} econ={economyView}onAlerts={() => { setOrderTo(null); setTheater((t) => t ?? { draft: null, notice: null }); setCommand(null); setEditor(null); }} /> : null}
       {game && tab === 'map' && notice?.kind === 'error' ? <p className="gb-note warn" role="status">{notice.text}</p> : null}
       <p className="rotate-hint" role="note">Il gioco è pensato in orizzontale: ruota il telefono.</p>
     </>
@@ -1167,7 +1169,7 @@ export default function App() {
             <button type="button" className="nation-btn" onClick={() => { setNotice(null); setTab('map'); }}>Torna alla mappa</button>{' '}
             <button type="button" className="nation-btn" onClick={saveManual} disabled={store === null}>Salva</button>{' '}
             <button type="button" className="nation-btn" onClick={exitGame}>Esci dalla partita</button>
-            <EconomyPanel summary={economySummary(game, game.player, { build: GAME_BUILD, catalog: GAME_CATALOG, workersShare: populationData.workersShare.value, resourceLabel: BUILD_CTX.resourceLabel, provinceName, infra: infraConfig, hospitalKinds: hospitalCare.kinds, portLevels: portLevelsFile, slipwayLevels: slipwayLevelsFile, equipmentName: (id) => EQUIPMENT_NAMES.get(id) ?? null })} upgrades={nationUpgrades} onOrder={placeOrder} network={network} harbours={harbours} facilityRows={facilityRows} onRecipe={changeRecipe} />
+            <EconomyPanel summary={economyView}upgrades={nationUpgrades} onOrder={placeOrder} network={network} harbours={harbours} facilityRows={facilityRows} onRecipe={changeRecipe} />
             <DiplomacyPanel levy={puppetLevyView} onLevy={setPuppetLevy} partners={tradePartners} rows={dipRows} detail={(id) => pairView(game, game.player, id, diplomacyConfig, nationNameOf)} cfg={diplomacyConfig} actions={dipActions} proposals={dipProposals} onAccept={acceptProposal} onReject={rejectProposal} />
             <TradePanel goods={tradeGoodList} partners={tradePartners} rows={tradeList} myPorts={myPortList} portChoices={portChoices} portLabel={provinceName} onPreview={previewTradeOrder} onOpen={openTrade} onCancel={cancelTrade} />
             <ResearchPanel rows={researchRows} onStart={startResearch} branches={technologiesFile.branches} active={game.nations?.[game.player]?.research?.active ?? null} unlocksFor={(id) => [...modelsUnlockedBy(smallArmsFile, id, game.player).map((m) => m.designation), ...Object.entries(equipmentProductionTable.overrides ?? {}).filter(([eq, o]) => [o.requiresTech ?? []].flat().includes(id) && eq.split('-')[1] === game.player).map(([eq]) => EQUIPMENT_NAMES.get(eq) ?? eq)]} rifles={producibleModels(smallArmsFile, game.player, Number(String(game.date).slice(0, 4)), techsOf(game.nations?.[game.player])).map((m) => m.designation)} rifleInfo={{ bonus: rifleTotalBonus(game, game.player, 'infantry') }} techBonusOf={(id) => (smallArmsFile.rifleQuality.techBonus?.[id] ?? 0) + (battleBonusOf(TECH_INDEX.get(id))?.value ?? 0)} />

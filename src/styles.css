@@ -211,15 +211,23 @@ h2 {
   .tabs .gb-controls { margin-left: auto; }
 }
 /* indicatori di decisione sotto la barra, sempre visibili sulla mappa */
-.gb-stats { display: flex; flex-wrap: wrap; gap: 4px 6px; padding: 4px max(10px, env(safe-area-inset-right)) 4px max(10px, env(safe-area-inset-left)); background: #1d2418; border-bottom: 1px solid #4a553f; font-variant-numeric: tabular-nums; }
+.gb-stats { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; gap: 4px 6px; padding: 4px max(10px, env(safe-area-inset-right)) 4px max(10px, env(safe-area-inset-left)); background: #1d2418; border-bottom: 1px solid #4a553f; font-variant-numeric: tabular-nums; }
 .gs { display: inline-flex; align-items: baseline; gap: 5px; padding: 2px 8px; border: 1px solid #3b4534; border-radius: 6px; color: var(--ink); background: transparent; font: inherit; white-space: nowrap; }
 .gs small { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
 .gs b { font-size: 13px; }
+.gs { flex: none; }
+.gs.warn { border-color: var(--tone-warn); }
+.gs.warn b { color: var(--tone-warn); }
 .gs-btn { cursor: pointer; min-height: 30px; }
 .gs-btn:disabled { opacity: 0.5; cursor: default; }
 .gs-btn.warn { border-color: var(--tone-warn); color: var(--tone-warn); }
 .gs-btn.warn small { color: var(--tone-warn); }
 
+/* telefono in verticale: tutti gli indicatori visibili, a capo invece di scorrere (su 390 px ne entrerebbero tre) */
+@media (orientation: portrait) {
+  .gb-stats { flex-wrap: wrap; overflow-x: visible; }
+  .gb-stats .gs { font-size: 12px; padding: 2px 6px; }
+}
 /* contenitore unico dei pannelli (ui/Dock.jsx): un solo riquadro che resta al suo posto, il pannello dentro non si posiziona da solo */
 .dock { position: absolute; z-index: 6; display: flex; flex-direction: column; background: var(--panel); overflow: hidden; }
 .dock-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
