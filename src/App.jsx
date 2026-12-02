@@ -42,7 +42,6 @@ import { createEventsSystem } from './game/eventsState.js';
 import { createTradeSystem, openTradeContract, cancelTradeContract } from './game/tradeState.js';
 import { TradePanel } from './ui/TradePanel.jsx';
 import { tradeGoods, tradeRows, previewTrade, describeTradeFailure } from './ui/tradeView.js';
-import { createGameSea } from './game/seaState.js';
 import seaRoutesParams from '../data/sea_routes_params.json';
 import unitsFile from '../data/units/units.json';
 import deploymentFile from '../data/units/deployment_1936.json';
@@ -58,7 +57,7 @@ import { SLOT_CAPACITY } from './rules/slots.js';
 import { unitsByProvince } from './data/deployment.js';
 import officersFile from '../data/officers/officers.json';
 import { commandersSystem } from './game/commandersState.js';
-import { bankIndex, buildMoveNet } from './data/moveNet.js';
+import { bankIndex } from './data/moveNet.js';
 import { orderMove, cancelOrders, createMovementSystem, currentDeployment, initialPositions } from './game/movementState.js';
 import ArmyPanel from './ui/ArmyPanel.jsx';
 import TheaterPanel from './ui/TheaterPanel.jsx';
@@ -109,7 +108,7 @@ import { DIVISION_AMMO_CATEGORY } from './rules/militaryReserve.js';
 import { dailyAmmo } from './data/ammo.js';
 import { chainOf } from './rules/orbat.js';
 import { validateTerrainCombat } from './rules/terrainCombat.js';
-import { createRiverIndex } from './data/riverCrossings.js';
+import { buildGameNet, buildGameSea, buildRiverIndex } from './game/bootstrap.js';
 import { buildCategoryOf, buildWeaponOf, equipmentFill } from './rules/equipmentFill.js';
 import conditionConfigFile from '../data/units/condition_config.json';
 import servicesFile from '../data/units/services.json'; // servizi dei reparti: Waffen-SS, Guardie… (20/11/2026)
@@ -993,7 +992,7 @@ export default function App() {
     let alive = true;
     Promise.all([import('../data/adjacency.json'), import('../data/city_links.json')]).then(([adj, links]) => {
       if (!alive) return;
-      try { const net = buildMoveNet(provinces, adj.default, { cities: citiesRaw, cityLinks: links.default }); MOVE_NET.net = net; setMoveNet(net); } catch (e) { setArmyNotice(`Movimento non disponibile: ${e.message}`); }
+      try { const net = buildGameNet({ provinces, adjacency: adj.default, cities: citiesRaw, cityLinks: links.default }); MOVE_NET.net = net; setMoveNet(net); } catch (e) { setArmyNotice(`Movimento non disponibile: ${e.message}`); }
     }).catch(() => { if (alive) setArmyNotice('Movimento non disponibile: file di adiacenza non caricato.'); });
     return () => { alive = false; };
   }, [!!game, !!provinces, !!citiesRaw, moveNet]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -1002,17 +1001,16 @@ export default function App() {
     if (!game || (GAME_GROUND.terrain && GAME_GROUND.rivers)) return undefined;
     let alive = true;
     withRetry(() => import('../data/terrain.json')).then((m) => { if (alive) GAME_GROUND.terrain = m.default; }).catch(() => {});
-    withRetry(() => import('../data/military/river_crossings.json')).then((m) => { if (alive) GAME_GROUND.rivers = createRiverIndex(m.default); }).catch(() => {});
+    withRetry(() => import('../data/military/river_crossings.json')).then((m) => { if (alive) GAME_GROUND.rivers = buildRiverIndex(m.default); }).catch(() => {});
     return () => { alive = false; };
   }, [!!game]); // eslint-disable-line react-hooks/exhaustive-deps
   // rotte marittime: servono le zone di mare e le province (stesso ordine di data/sea_zones.json); i porti vengono da data/ports e da state.ports
   useEffect(() => {
     if (!game || GAME_SEA.sea || !seaFile || !provinces) return;
     try {
-      const props = provinces.features.map((f) => f.properties);
-      const mother = new Map(props.map((p) => [p.id, p.parentProvince ?? p.id]));
-      GAME_SEA.motherOf = (id) => mother.get(id) ?? id;
-      GAME_SEA.sea = createGameSea({ seaFile, params: seaRoutesParams, provinceIds: props.map((p) => p.id), motherOf: (id) => mother.get(id) ?? id, entityOf: entityOfProvince, ports: GAME_PORTS });
+      const { sea, motherOf } = buildGameSea({ seaFile, params: seaRoutesParams, provinces, entityOf: entityOfProvince, ports: GAME_PORTS });
+      GAME_SEA.motherOf = motherOf;
+      GAME_SEA.sea = sea;
     } catch (e) { setArmyNotice(`Rotte marittime non disponibili: ${e.message}`); }
   }, [!!game, !!seaFile, !!provinces]); // eslint-disable-line react-hooks/exhaustive-deps
   const layerReady = (layer !== 'terrain' || terrain !== null) && (layer !== 'resources' || provinceResources !== null); // dati del livello scelto arrivati
