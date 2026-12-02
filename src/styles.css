@@ -204,6 +204,15 @@ h2 {
 .tabs .gb-info strong, .tabs .gb-info span { white-space: nowrap; }
 @media (max-width: 900px) { .tabs .gb-clock button { padding: 0 8px; } .tabs .gb-controls button { padding: 0 8px; } }
 @media (max-width: 760px) { .tabs .gb-info .muted { display: none; } .tabs .gb-speed { display: none; } }
+/* indicatori di decisione sotto la barra, sempre visibili sulla mappa */
+.gb-stats { display: flex; flex-wrap: wrap; gap: 4px 6px; padding: 4px max(10px, env(safe-area-inset-right)) 4px max(10px, env(safe-area-inset-left)); background: #1d2418; border-bottom: 1px solid #4a553f; font-variant-numeric: tabular-nums; }
+.gs { display: inline-flex; align-items: baseline; gap: 5px; padding: 2px 8px; border: 1px solid #3b4534; border-radius: 6px; color: var(--ink); background: transparent; font: inherit; white-space: nowrap; }
+.gs small { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.gs b { font-size: 13px; }
+.gs-btn { cursor: pointer; min-height: 30px; }
+.gs-btn:disabled { opacity: 0.5; cursor: default; }
+.gs-btn.warn { border-color: var(--tone-warn); color: var(--tone-warn); }
+.gs-btn.warn small { color: var(--tone-warn); }
 .info-section { margin-top: 18px; }
 .info-section .legend { position: static; max-height: none; }
 .info-section .bridge-legend { position: static; max-height: none; max-width: 340px; margin-top: 10px; pointer-events: auto; }

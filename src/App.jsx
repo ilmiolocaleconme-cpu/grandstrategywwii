@@ -174,7 +174,7 @@ import categoriesCsv from '../data/industry/production_categories.csv?raw';
 import extraFactoriesCsv from '../data/industry/factories_extra.csv?raw';
 import extraStructuresCsv from '../data/infrastructure/structures_extra.csv?raw';
 import { browserStorage, createSaveStore } from './game/save.js';
-import GameBar from './ui/GameBar.jsx';
+import GameBar, { GameStats } from './ui/GameBar.jsx';
 import { ProvinceBuild, EconomyPanel } from './ui/BuildPanel.jsx';
 import { ResearchPanel, SecurityPanel } from './ui/SecurityPanel.jsx';
 import { securitySummary, sabotageRows, describeOrderFailure } from './ui/securityView.js';
@@ -1112,6 +1112,7 @@ export default function App() {
         ) : <button type="button" className={tab === 'game' ? 'on' : ''} aria-pressed={tab === 'game'} onClick={() => setTab('game')}>Partita</button>}
         <FullscreenButton />
       </nav>
+      {game && tab === 'map' ? <GameStats stats={commandSummaryData} onAlerts={() => { setOrderTo(null); setTheater((t) => t ?? { draft: null, notice: null }); setCommand(null); setEditor(null); }} /> : null}
       {game && tab === 'map' && notice?.kind === 'error' ? <p className="gb-note warn" role="status">{notice.text}</p> : null}
       <p className="rotate-hint" role="note">Il gioco è pensato in orizzontale: ruota il telefono.</p>
     </>

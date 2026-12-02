@@ -29,3 +29,21 @@ export default function GameBar({
     </div>
   );
 }
+
+const fmt = (v) => (v === null || v === undefined ? '—' : Math.round(v).toLocaleString('it-IT'));
+
+/** Indicatori di decisione sempre visibili sulla mappa, sotto la barra: cassa, uomini liberi, prontezza, divisioni, allarmi.
+ * `stats` è il riepilogo già calcolato dal motore (rules/commandSummary.js): nessuna formula qui. Gli allarmi aprono il Teatro. */
+export function GameStats({ stats, onAlerts }) {
+  if (!stats) return null;
+  const { ecv, men, readiness, divisions, alerts } = stats;
+  return (
+    <div className="gb-stats" role="region" aria-label="Situazione della nazione">
+      <span className="gs"><small>Cassa</small><b>{fmt(ecv)} ECV</b></span>
+      <span className="gs"><small>Uomini liberi</small><b>{fmt(men)}</b></span>
+      <span className="gs"><small>Prontezza</small><b>{readiness === null ? '—' : `${readiness}%`}</b></span>
+      <span className="gs"><small>Divisioni</small><b>{divisions}</b></span>
+      <button type="button" className={`gs gs-btn${alerts ? ' warn' : ''}`} onClick={onAlerts} disabled={!alerts} aria-label={alerts ? `${alerts} allarmi: apri il Teatro` : 'Nessun allarme'}><small>Allarmi</small><b>{alerts}</b></button>
+    </div>
+  );
+}
