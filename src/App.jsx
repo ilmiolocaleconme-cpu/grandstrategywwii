@@ -109,6 +109,7 @@ import { dailyAmmo } from './data/ammo.js';
 import { chainOf } from './rules/orbat.js';
 import { validateTerrainCombat } from './rules/terrainCombat.js';
 import { buildGameNet, buildGameSea, buildRiverIndex } from './game/bootstrap.js';
+import { createGameSystems } from './game/gameSystems.js';
 import { buildCategoryOf, buildWeaponOf, equipmentFill } from './rules/equipmentFill.js';
 import conditionConfigFile from '../data/units/condition_config.json';
 import servicesFile from '../data/units/services.json'; // servizi dei reparti: Waffen-SS, Guardie… (20/11/2026)
@@ -502,39 +503,8 @@ const divisionHasEngineers = (state, u) => { const d = state.designs?.byId?.[sta
 const designCtx = (state, id) => ({ modules: ALL_MODULES, unit: unitOf(state, id, UNITS_BY_ID), upgradeMap: equipmentUpgradeMap, isStockItem: (p) => p === 'horses' || (p.startsWith('equipment.') && EQUIPMENT_NAMES.has(p.slice('equipment.'.length))) });
 const marchSpeedOfUnit = (state, u) => vehicleMarchSpeed(state.forces?.divisions?.[u.id]?.items, DEFAULT_MARCH, marchSpeed(u.category));
 const THEATER_CTX = { ...BATTLE_V2_CTX, marchSpeedOf: marchSpeedOfUnit, terrainCfg: TERRAIN_COMBAT_ERRORS.length ? undefined : terrainCombatFile, terrainOf: (mother) => GAME_GROUND.terrain?.province?.[mother] ?? null, riverBetween: (a, b) => GAME_GROUND.rivers?.between(a, b) ?? null, hasEngineers: divisionHasEngineers, apRounds, equipmentFactor: (state, u) => fillOf(state, u.id, u.nation).factor, onEquipmentLost, rifleBonus: (state, u) => rifleTotalBonus(state, u.nation, u.category), crewFactor: (state, u) => 1 + crewQualityBonus(crewQualityFile, u.nation, state.date, u.category) /* qualità degli equipaggi (23/11/2026): fattore, anche negativo */, getNet: gameNet, unitsById: UNITS_BY_ID, deploymentDoc: deploymentFile, initial: INITIAL_POSITIONS, entrenchCfg: ENTRENCH_ERRORS.length ? undefined : { maxBonus: entrenchFile.maxBonus, rampDays: entrenchFile.rampDays, curve: entrenchFile.curve } };
-const GAME_SYSTEMS = [
-  createEventsSystem({ events: eventsFile }), // eventi storici (18/11/2026): prima dell'attivazione, così una riorganizzazione cambia subito il template
-  createForcesActivationSystem({ ...FORCES_CTX, poolOf: (s, n) => availableManpower(s, n, hospitalManpower(s, n)) }), // «stesse regole» (19/11/2026): le divisioni formate dopo l'inizio prendono dal bacino e dal magazzino; // dal 1/9/1939 (Francia) e 1/6/1940 (Italia) le divisioni di fanteria ricevono la dotazione del loro template
-  (state) => createMobilizationSystem({ units: unitsList(state, unitsFile.units), laws: mobilizationLaws, movement: { net: (st) => (MOVE_NET.net ? gameNet(st) : null), deploymentDoc: deploymentFile } })(state), // 04/11/2026: la mobilitazione francese scatta con la guerra Germania-Polonia; i quadri ricevono rinforzi (unità del giocatore incluse); guarnigione Maginot
-  (state) => commandersSystem({ units: unitsList(state, unitsFile.units), officers: officersFile.officers })(state), // comandi creati dal giocatore inclusi
-  createConditionSystem(conditionConfig),
-  (state) => (MOVE_NET.net ? createMovementSystem(gameNet(state))(state) : state),
-  (state) => completeFormations(state, { date: state.date, catalog: UNITS_BY_ID }), // comandi creati dal giocatore: completano alla data prevista
-  (state) => createCommandDistanceSystem({ net: gameNet(state), orbat: state.orbat ?? createOrbatState(), unitsById: unitsView(state, UNITS_BY_ID), initial: INITIAL_POSITIONS, cfg: conditionConfig })(state), // distanza dal comando: prontezza persa e recuperata (src/rules/commandDistance.js)
-  createAiWarSystem(THEATER_CTX), // IA di guerra: difesa e attacco delle nazioni non tue (solo se in guerra)
-  createTheaterSystem(THEATER_CTX), // guerra, incarichi di teatro, battaglie e conquista
-  createFacilityCaptureSystem({ controllerOf: placeControllerOf, damage: facilityPlacementFile.captureDamage, isEnemy: (s, a, b) => atWar(s.war, a, b) }), // impianti conquistati: passano al nemico danneggiati (21/11/2026)
-  createCasualtySystem({ params: hospitalCare }),
-  createPromotionSystem({ doc: servicesFile, unitsOf: (state) => unitsList(state, unitsFile.units), conditionCfg: conditionConfig }), // Guardie: 3 vittorie dal 18/9/1941 (20/11/2026) // feriti di battaglia negli ospedali: guariti al pool, morti ai caduti (battaglia v2)
-  GAME_DIPLOMACY.diplomacyDay, GAME_AI_DIPLOMACY.aiDiplomacyDay, // rapporti (guerra, commercio) e contratti vietati: prima del commercio
-  GAME_BUILD.constructionDay,
-  createEconomySystem({ controllerOf: placeControllerOf, nationIds: START_ECONOMY.nationIds, catalog: GAME_CATALOG, economy: economyData, baseline: extractionBaseline, hydro: hydroPlants, political, cash: initialCash, sites: mineSites, livestock: { fertilizer: fertilizerData, horses: horseBreeding } }),
-  // Modernizzazione dei battaglioni (21/11/2026, logica delle dotazioni fase 2): versione più recente con data, tecnologia e armi nuove producibili;
-  // prima dei rinforzi, che portano i pezzi nuovi dal magazzino e riportano i vecchi
-  createModernizationSystem({ units: unitsFile.units, templates: FORCES_CTX.templates, modules: ALL_MODULES, predecessorsOf: EQUIPMENT_PREDECESSORS,
-    researchedOf: (s, nation) => techsOf(s.nations?.[nation]), producible: (s, nation, id) => { const r = EQUIPMENT_RECIPE_BY_EQ.get(id); const t = techsOf(s.nations?.[nation]); return Boolean(r) && groupUnlocked(equipmentProductionTable, r.group, t) && recipeLockReasons(r, { date: s.date, researched: t }).length === 0; } }),
-  // Rinforzi automatici (03/11/2026): dal pool e dalle scorte alle divisioni con rinforzo attivo; partenza dal deposito (capitale), solo via terra su province proprie. Senza rete caricata non fa nulla.
-  (state) => (MOVE_NET.net ? createReinforcementSystem({ units: unitsList(state, unitsFile.units), sourcesOf: EQUIPMENT_SOURCES, fallbackOf: EQUIPMENT_PREDECESSORS, priorityOf: (nation) => servicePriority(servicesFile, unitsList(state, unitsFile.units), nation, state), poolOf: (s, n) => availableManpower(s, n, hospitalManpower(s, n)), routeOf: (s, nation, unitId) => depotRoute({ net: gameNet(s), depots: depotsFile, positionOf: (u) => positionOf(s.movement, INITIAL_POSITIONS, u), canEnter: (n) => (m) => provinceController(s, gameNet(s), m) === n, originsOf: (n) => barracksOrigins(s, barracksFile, n, placeControllerOf), sea: GAME_SEA.sea ? { context: GAME_SEA.sea.at(s), motherOf: GAME_SEA.motherOf } : null }, nation, unitId) })(state) : state),
-  createTradeSystem({ resources, getNet: gameNet, getSea: (state) => (GAME_SEA.sea ? GAME_SEA.sea.at(state) : null) }), // commercio v1: contratti via terra e via mare con i porti reali (consegne e partenze); nessuna interfaccia ancora
-  GAME_RESEARCH.researchDay,
-  createRetoolSystem({ recipes: GAME_CATALOG.recipes, factories: GAME_CATALOG.factories, table: equipmentProductionTable, techsOf, controllerOf: controlFn, sourcesOf: EQUIPMENT_SOURCES, experience: productionExperienceFile, relatedOf: EQUIPMENT_RELATED, classIds: EQUIPMENT_CLASSES_WITH_MODELS,
-    scoreOf: (nation, n, r) => modelScore(WEAPON_OF(nation, `equipment.${r.equipmentId}`), r.massTonnes, battleV2File, doctrinesOf(doctrinesFile, nation, n)), // IA passo 2 (23/11/2026)
-    divisionsOf: (s, nation) => { const ids = new Set(unitsList(s, unitsFile.units).filter((u) => u.nation === nation).map((u) => u.id)); return Object.entries(s.forces?.divisions ?? {}).filter(([id]) => ids.has(id)).map(([, d]) => d); } }), // linee riservate ai modelli futuri; IA: riconversione mensile (20/11/2026)
-  createHistoricalTechSystem(historicalTechFile), // nazioni dell'IA: tecnologie alle date storiche (19/11/2026); il giocatore le ricerca
-  GAME_SECURITY.securityDay,
-  GAME_AI.aiDay,
-  GAME_AI_TRADE.aiTradeDay,
-];
+// Sistemi giornalieri: in src/game/gameSystems.js (secondo passo). Qui solo i valori che li alimentano.
+const GAME_SYSTEMS = createGameSystems({ ALL_MODULES, EQUIPMENT_CLASSES_WITH_MODELS, EQUIPMENT_PREDECESSORS, EQUIPMENT_RECIPE_BY_EQ, EQUIPMENT_RELATED, EQUIPMENT_SOURCES, FORCES_CTX, GAME_AI, GAME_AI_DIPLOMACY, GAME_AI_TRADE, GAME_BUILD, GAME_CATALOG, GAME_DIPLOMACY, GAME_RESEARCH, GAME_SEA, GAME_SECURITY, INITIAL_POSITIONS, MOVE_NET, START_ECONOMY, THEATER_CTX, UNITS_BY_ID, WEAPON_OF, conditionConfig, controlFn, economyData, gameNet, hospitalManpower, placeControllerOf });
 
 const RESOURCE_NAMES = new Map(resources.map((r) => [r.id, r.name])); // nomi italiani anche dei prodotti (acciaio, gomma lavorata, ...)
 const BUILD_CTX = { controllerOf: controlFn, equipmentTable: equipmentProductionTable, build: GAME_BUILD, catalog: GAME_CATALOG, sites: mineSites, economy: economyData, hospitals: hospitalCare, barracks: { enabled: (n) => barracksEnabled(barracksFile, n), option: (st, n, p) => barracksBuildOption(st, barracksFile, n, p, GAME_BUILD_MOTHER) }, resourceLabel: (id) => RESOURCE_META[id]?.label ?? RESOURCE_NAMES.get(id) ?? id };
